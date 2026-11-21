@@ -1,0 +1,11 @@
+# Visual Studio local state and user settings
+/.vs/
+*.vcxproj.user
+*.suo
+
+# MSBuild output
+/[Dd]ebug/
+/[Rr]elease/
+/x64/
+/x86/
+/Win32/
