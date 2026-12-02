@@ -2,7 +2,6 @@
 #include <windows.h>
 #include <ddraw.h>
 #include <cstdio>
-#include <array>
 #include <cmath>
 #include <cstdlib>
 #include <string>
@@ -32,6 +31,7 @@ static VERTEX2DF transform_vertex(VERTEX2DF vertex, MATRIX3X3& matrix)
 //    }
 //};
 
+const int NUM_ASTEROIDS = 11;
 const int NUM_VERTICES = 6;
 const VERTEX2DF asteroid_outline[NUM_VERTICES] = {
     {4.0f, 3.5f}, {8.5f, -3.0f}, {6.0f, -5.0f},
@@ -59,15 +59,15 @@ struct Asteroid {
         color = DDraw_RGB32(entry.peRed, entry.peGreen, entry.peBlue);
 
         center = {
-            float(RAND_RANGE(41, 639)),
-            float(RAND_RANGE(41, 479))
+            float(RAND_RANGE(41, 600)),
+            float(RAND_RANGE(41, 440))
         };
         velocity = { 
-            float(RAND_RANGE(-10, 9)), 
-            float(RAND_RANGE(-10, 9)) 
+            float(RAND_RANGE(1, 1)), 
+            float(RAND_RANGE(1, 1)) 
         };
 
-        const int angle_deg = RAND_RANGE(-30, 30);
+        const int angle_deg = RAND_RANGE(-5, 5);
         const float angle_rad = float(DEG_TO_RAD(angle_deg));
         const float c = cos(angle_rad);
         const float s = sin(angle_rad);
@@ -79,7 +79,7 @@ struct Asteroid {
             }
         }};
 
-        const float scale = RAND_RANGE(0, 30) / 10.0f;
+        const float scale = RAND_RANGE(10, 30) / 10.0f;
         scaling = {{
             {
                 {scale, 0, 0},
@@ -100,7 +100,7 @@ struct Asteroid {
     }
 };
 
-static array<Asteroid, 10> asteroids{};
+static Asteroid asteroids[NUM_ASTEROIDS]{};
 
 bool Game_Init()
 {
