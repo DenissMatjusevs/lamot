@@ -20,22 +20,15 @@ static VERTEX2DF transform_vertex(VERTEX2DF vertex, MATRIX3X3& matrix)
     return { output.M[0], output.M[1] };
 }
 
-// Simulation from T3D/CHAP_04/FIELD_DL.C.
-// struct Point { float x, y; };
-//struct Matrix {
-//    float m[3][3];
-//    VERTEX2DF apply(VERTEX2DF p) const
-//    {
-//        return {p.x*m[0][0] + p.y*m[1][0] + m[2][0],
-//                p.x*m[0][1] + p.y*m[1][1] + m[2][1]};
-//    }
-//};
-
-const int NUM_ASTEROIDS = 11;
+const int NUM_ASTEROIDS = 5;
 const int NUM_VERTICES = 6;
 const VERTEX2DF asteroid_outline[NUM_VERTICES] = {
-    {4.0f, 3.5f}, {8.5f, -3.0f}, {6.0f, -5.0f},
-    {2.0f, -3.0f}, {-4.0f, -6.0f}, {-3.5f, 5.5f}
+    {8.0f, 7.0f}, 
+    {17.0f, -6.0f}, 
+    {12.0f, -10.0f},
+    {4.0f, -6.0f}, 
+    {-8.0f, -12.0f}, 
+    {-7.0f, 11.0f}
 };
 
 static void advance_axis(float& position, float& velocity, float limit)
@@ -100,7 +93,7 @@ struct Asteroid {
     }
 };
 
-static Asteroid asteroids[NUM_ASTEROIDS]{};
+Asteroid asteroids[NUM_ASTEROIDS];
 
 bool Game_Init()
 {
