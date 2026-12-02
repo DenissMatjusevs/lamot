@@ -1,4 +1,4 @@
-// T3DLIB1.CPP - Game Engine Part I
+﻿// T3DLIB1.CPP - Game Engine Part I
  
 // INCLUDES ///////////////////////////////////////////////
 
@@ -14,6 +14,7 @@
 #include <windows.h>   // include important windows stuff
 #include <windowsx.h> 
 #include <mmsystem.h>
+#include <fstream>
 #include <iostream> // include important C/C++ stuff
 #include <conio.h>
 #include <stdlib.h>
@@ -2275,31 +2276,28 @@ return(1);
    
 int Load_Palette_From_File(const char *filename, LPPALETTEENTRY palette)
 {
-// this function loads a palette from disk into a palette
-// structure, but does not set the pallette
+    std::ifstream file(filename);
+    PALETTEENTRY entries[MAX_COLORS_PALETTE];
 
-FILE *fp_file; // working file
-
-// try and open file
-if ((fp_file = fopen(filename,"r"))==NULL)
-   return(0);
-
-// read in all 256 colors RGBF
-for (int index=0; index<MAX_COLORS_PALETTE; index++)
+    for (auto& entry : entries)
     {
-    // read the next entry in
-    fscanf(fp_file,"%d %d %d %d",&palette[index].peRed,
-                                 &palette[index].peGreen,
-                                 &palette[index].peBlue,                                
-                                 &palette[index].peFlags);
-    } // end for index
+        int red, green, blue, flags;
+        if (!(file >> red >> green >> blue >> flags) ||
+            red < 0 || red > 255 || green < 0 || green > 255 ||
+            blue < 0 || blue > 255 || flags < 0 || flags > 255)
+            return 0;
 
-// close the file
-fclose(fp_file);
+        entry = {
+            static_cast<BYTE>(red), 
+            static_cast<BYTE>(green),
+            static_cast<BYTE>(blue), 
+            static_cast<BYTE>(flags)
+        };
+    }
 
-// return success
-return(1);
-} // end Load_Palette_From_Disk
+    memcpy(palette, entries, sizeof(entries));
+    return 1;
+} // end Load_Palette_From_File
 
 ///////////////////////////////////////////////////////////   
    

@@ -139,165 +139,159 @@ typedef unsigned int   UINT;
 
 // container structure for bitmaps .BMP file
 typedef struct BITMAP_FILE_TAG
-        {
-        BITMAPFILEHEADER bitmapfileheader;  // this contains the bitmapfile header
-        BITMAPINFOHEADER bitmapinfoheader;  // this is all the info including the palette
-        PALETTEENTRY     palette[256];      // we will store the palette here
-        UCHAR            *buffer;           // this is a pointer to the data
-
-        } BITMAP_FILE, *BITMAP_FILE_PTR;
+{
+    BITMAPFILEHEADER bitmapfileheader;  // this contains the bitmapfile header
+    BITMAPINFOHEADER bitmapinfoheader;  // this is all the info including the palette
+    PALETTEENTRY     palette[256];      // we will store the palette here
+    UCHAR            *buffer;           // this is a pointer to the data
+} BITMAP_FILE, *BITMAP_FILE_PTR;
 
 // the blitter object structure BOB
 typedef struct BOB_TYP
-        {
-        int state;          // the state of the object (general)
-        int anim_state;     // an animation state variable, up to you
-        int attr;           // attributes pertaining to the object (general)
-        float x,y;            // position bitmap will be displayed at
-        float xv,yv;          // velocity of object
-        int width, height;  // the width and height of the bob
-        int width_fill;     // internal, used to force 8*x wide surfaces
-        int bpp;            // bits per pixel
-        int counter_1;      // general counters
-        int counter_2;
-        int max_count_1;    // general threshold values;
-        int max_count_2;
-        int varsI[16];      // stack of 16 integers
-        float varsF[16];    // stack of 16 floats
-        int curr_frame;     // current animation frame
-        int num_frames;     // total number of animation frames
-        int curr_animation; // index of current animation
-        int anim_counter;   // used to time animation transitions
-        int anim_index;     // animation element index
-        int anim_count_max; // number of cycles before animation
-        int *animations[MAX_BOB_ANIMATIONS]; // animation sequences
+{
+    int state;          // the state of the object (general)
+    int anim_state;     // an animation state variable, up to you
+    int attr;           // attributes pertaining to the object (general)
+    float x,y;            // position bitmap will be displayed at
+    float xv,yv;          // velocity of object
+    int width, height;  // the width and height of the bob
+    int width_fill;     // internal, used to force 8*x wide surfaces
+    int bpp;            // bits per pixel
+    int counter_1;      // general counters
+    int counter_2;
+    int max_count_1;    // general threshold values;
+    int max_count_2;
+    int varsI[16];      // stack of 16 integers
+    float varsF[16];    // stack of 16 floats
+    int curr_frame;     // current animation frame
+    int num_frames;     // total number of animation frames
+    int curr_animation; // index of current animation
+    int anim_counter;   // used to time animation transitions
+    int anim_index;     // animation element index
+    int anim_count_max; // number of cycles before animation
+    int *animations[MAX_BOB_ANIMATIONS]; // animation sequences
 
-        LPDIRECTDRAWSURFACE7 images[MAX_BOB_FRAMES]; // the bitmap images DD surfaces
- 
-        } BOB, *BOB_PTR;
+    LPDIRECTDRAWSURFACE7 images[MAX_BOB_FRAMES]; // the bitmap images DD surfaces
+} BOB, *BOB_PTR;
 
 // the simple bitmap image
 typedef struct BITMAP_IMAGE_TYP
-        {
-        int state;          // state of bitmap
-        int attr;           // attributes of bitmap
-        int x,y;            // position of bitmap
-        int width, height;  // size of bitmap
-        int num_bytes;      // total bytes of bitmap
-        int bpp;            // bits per pixel
-        UCHAR *buffer;      // pixels of bitmap
-
-        } BITMAP_IMAGE, *BITMAP_IMAGE_PTR;
+{
+    int state;          // state of bitmap
+    int attr;           // attributes of bitmap
+    int x,y;            // position of bitmap
+    int width, height;  // size of bitmap
+    int num_bytes;      // total bytes of bitmap
+    int bpp;            // bits per pixel
+    UCHAR *buffer;      // pixels of bitmap
+} BITMAP_IMAGE, *BITMAP_IMAGE_PTR;
 
 // blinking light structure
 typedef struct BLINKER_TYP
-               {
-               // user sets these
-               int color_index;         // index of color to blink
-               PALETTEENTRY on_color;   // RGB value of "on" color
-               PALETTEENTRY off_color;  // RGB value of "off" color
-               int on_time;             // number of frames to keep "on" 
-               int off_time;            // number of frames to keep "off"
+{
+    // user sets these
+    int color_index;         // index of color to blink
+    PALETTEENTRY on_color;   // RGB value of "on" color
+    PALETTEENTRY off_color;  // RGB value of "off" color
+    int on_time;             // number of frames to keep "on" 
+    int off_time;            // number of frames to keep "off"
 
-               // internal member
-               int counter;             // counter for state transitions
-               int state;               // state of light, -1 off, 1 on, 0 dead
-               } BLINKER, *BLINKER_PTR;
+    // internal member
+    int counter;             // counter for state transitions
+    int state;               // state of light, -1 off, 1 on, 0 dead
+} BLINKER, *BLINKER_PTR;
 
 // a 2D vertex
 typedef struct VERTEX2DI_TYP
-        {
-        int x,y; // the vertex
-        } VERTEX2DI, *VERTEX2DI_PTR;
+{
+    int x,y; // the vertex
+} VERTEX2DI, *VERTEX2DI_PTR;
 
 // a 2D vertex
 typedef struct VERTEX2DF_TYP
-        {
-        float x,y; // the vertex
-        } VERTEX2DF, *VERTEX2DF_PTR;
+{
+    float x,y; // the vertex
+} VERTEX2DF, *VERTEX2DF_PTR;
 
 
 // a 2D polygon
 typedef struct POLYGON2D_TYP
-        {
-        int state;        // state of polygon
-        int num_verts;    // number of vertices
-        int x0,y0;        // position of center of polygon  
-        int xv,yv;        // initial velocity
-        DWORD color;      // could be index or PALETTENTRY
-        VERTEX2DF *vlist; // pointer to vertex list
- 
-        } POLYGON2D, *POLYGON2D_PTR;
+{
+    int state;        // state of polygon
+    int num_verts;    // number of vertices
+    int x0,y0;        // position of center of polygon  
+    int xv,yv;        // initial velocity
+    DWORD color;      // could be index or PALETTENTRY
+    VERTEX2DF *vlist; // pointer to vertex list
+} POLYGON2D, *POLYGON2D_PTR;
 
 // matrix defines
 
 // 3x3 matrix /////////////////////////////////////////////
 typedef struct MATRIX3X3_TYP
-        {
-        union
-        {
+{
+    union
+    {
         float M[3][3]; // array indexed data storage
 
         // storage in row major form with explicit names
         struct
-             {
-             float M00, M01, M02;
-             float M10, M11, M12;
-             float M20, M21, M22;
-             }; // end explicit names
+        {
+            float M00, M01, M02;
+            float M10, M11, M12;
+            float M20, M21, M22;
+        }; // end explicit names
 
-        }; // end union
-        } MATRIX3X3, *MATRIX3X3_PTR;
+    }; // end union
+} MATRIX3X3, *MATRIX3X3_PTR;
 
 // 1x3 matrix /////////////////////////////////////////////
 typedef struct MATRIX1X3_TYP
-        {
-        union
-        {
+{
+    union
+    {
         float M[3]; // array indexed data storage
 
         // storage in row major form with explicit names
         struct
-             {
-             float M00, M01, M02;
-
-             }; // end explicit names
-        }; // end union
-        } MATRIX1X3, *MATRIX1X3_PTR;
+        {
+            float M00, M01, M02;
+        }; // end explicit names
+    }; // end union
+} MATRIX1X3, *MATRIX1X3_PTR;
 
 // 3x2 matrix /////////////////////////////////////////////
 typedef struct MATRIX3X2_TYP
-        {
-        union
-        {
+{
+    union
+    {
         float M[3][2]; // array indexed data storage
 
         // storage in row major form with explicit names
         struct
-             {
-             float M00, M01;
-             float M10, M11;
-             float M20, M21;
-             }; // end explicit names
+        {
+            float M00, M01;
+            float M10, M11;
+            float M20, M21;
+        }; // end explicit names
 
-        }; // end union
-        } MATRIX3X2, *MATRIX3X2_PTR;
+    }; // end union
+} MATRIX3X2, *MATRIX3X2_PTR;
 
 // 1x2 matrix /////////////////////////////////////////////
 typedef struct MATRIX1X2_TYP
-        {
-        union
-        {
+{
+    union
+    {
         float M[2]; // array indexed data storage
 
         // storage in row major form with explicit names
         struct
-             {
-             float M00, M01;
-
-             }; // end explicit names
-        }; // end union
-        } MATRIX1X2, *MATRIX1X2_PTR;
+        {
+            float M00, M01;
+        }; // end explicit names
+    }; // end union
+} MATRIX1X2, *MATRIX1X2_PTR;
 
 
 // PROTOTYPES /////////////////////////////////////////////

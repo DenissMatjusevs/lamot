@@ -135,7 +135,13 @@
     <ClInclude Include="field_dl.h" />
     <ClInclude Include="t3dlib1.h" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="asteroids.pal" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopyAsteroidsPalette" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\asteroids.pal" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>
