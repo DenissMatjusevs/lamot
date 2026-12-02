@@ -15,6 +15,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="field_dl.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -23,6 +26,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="field_dl.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="t3dlib1.h">
       <Filter>Header Files</Filter>
     </ClInclude>

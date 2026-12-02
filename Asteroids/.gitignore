@@ -4,9 +4,9 @@
 *.suo
 
 # MSBuild output
-/[Dd]ebug/
-/[Rr]elease/
-/x64/
-/x86/
-/Win32/
-/bin/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+Win32/
+bin/
