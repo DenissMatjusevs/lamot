@@ -7,7 +7,6 @@
 // DEFINES ////////////////////////////////////////////////
 
 
-#define DM_NUM_SEGMENTS 64 // number of midi segments that can be cached in memory
 
 // midi object state defines
 #define MIDI_NULL     0   // this midi object is not loaded
@@ -53,21 +52,10 @@ typedef struct pcm_sound_typ
 	int id;                         // id number of the sound
 	} pcm_sound, *pcm_sound_ptr;
 
-// directmusic MIDI segment
-typedef struct DMUSIC_MIDI_TYP
-{
-IDirectMusicSegment        *dm_segment;  // the directmusic segment
-IDirectMusicSegmentState   *dm_segstate; // the state of the segment
-int                        id;           // the id of this segment               
-int                        state;        // state of midi song
-
-} DMUSIC_MIDI, *DMUSIC_MIDI_PTR;
-
-
 // PROTOTYPES /////////////////////////////////////////////
 
 // directsound
-int DSound_Load_WAV(char *filename, int control_flags = DSBCAPS_CTRLDEFAULT);
+int DSound_Load_WAV(const char *filename, int control_flags = DSBCAPS_CTRLDEFAULT);
 int DSound_Replicate_Sound(int source_id);
 int DSound_Play(int id, int flags=0, int volume=0, int rate=0, int pan=0);
 int DSound_Stop_Sound(int id);
@@ -81,17 +69,10 @@ int DSound_Set_Volume(int id,int vol);
 int DSound_Set_Freq(int id,int freq);
 int DSound_Set_Pan(int id,int pan);
 
-// directmusic
-int DMusic_Load_MIDI(char *filename);
-int DMusic_Play(int id);
-int DMusic_Stop(int id);
-int DMusic_Shutdown(void);
-int DMusic_Delete_MIDI(int id);
-int DMusic_Delete_All_MIDI(void);
-int DMusic_Status_MIDI(int id);
-int DMusic_Init(void);
-
-// directmusic
+// MIDI background music (WinMM MCI)
+bool MIDI_Play(const char* filename);
+void MIDI_Keep_Playing();
+void MIDI_Close();
 
 // GLOBALS ////////////////////////////////////////////////
 
@@ -112,14 +93,4 @@ extern pcm_sound			sound_fx[MAX_SOUNDS];    // the array of secondary sound buff
 
 extern WAVEFORMATEX			pcmwf;          // generic waveformat structure
 
-// direct music globals
-extern IDirectMusicPerformance    *dm_perf ;    // the directmusic performance manager 
-extern IDirectMusicLoader         *dm_loader;  // the directmusic loader
-
-// this hold all the directmusic midi objects
-extern DMUSIC_MIDI                dm_midi[DM_NUM_SEGMENTS];
-extern int dm_active_id;                               // currently active midi segment
-
 #endif
-
-

@@ -14,7 +14,7 @@
 #include <windows.h>   // include important windows stuff
 #include <windowsx.h> 
 #include <mmsystem.h>
-#include <iostream.h> // include important C/C++ stuff
+#include <iostream> // include important C/C++ stuff
 #include <conio.h>
 #include <stdlib.h>
 #include <malloc.h>
@@ -45,33 +45,33 @@ extern HINSTANCE main_instance; // save the instance
 
 // GLOBALS ////////////////////////////////////////////////
 
-FILE *fp_error                    = NULL; // general error file
-char error_filename[80];                  // error file name
+FILE *fp_error = NULL;      // general error file
+char error_filename[80];    // error file name
 
 // notice that interface 7.0 is used on a number of interfaces
-LPDIRECTDRAW7        lpdd         = NULL;  // dd object
-LPDIRECTDRAWSURFACE7 lpddsprimary = NULL;  // dd primary surface
-LPDIRECTDRAWSURFACE7 lpddsback    = NULL;  // dd back surface
-LPDIRECTDRAWPALETTE  lpddpal      = NULL;  // a pointer to the created dd palette
-LPDIRECTDRAWCLIPPER  lpddclipper  = NULL;   // dd clipper for back surface
-LPDIRECTDRAWCLIPPER  lpddclipperwin = NULL; // dd clipper for window
+LPDIRECTDRAW7        lpdd               = NULL;         // dd object
+LPDIRECTDRAWSURFACE7 lpddsprimary       = NULL;         // dd primary surface
+LPDIRECTDRAWSURFACE7 lpddsback          = NULL;         // dd back surface
+LPDIRECTDRAWPALETTE  lpddpal            = NULL;         // a pointer to the created dd palette
+LPDIRECTDRAWCLIPPER  lpddclipper        = NULL;         // dd clipper for back surface
+LPDIRECTDRAWCLIPPER  lpddclipperwin     = NULL;         // dd clipper for window
 
-PALETTEENTRY         palette[MAX_COLORS_PALETTE];         // color palette
-PALETTEENTRY         save_palette[MAX_COLORS_PALETTE];    // used to save palettes
-DDSURFACEDESC2       ddsd;                 // a direct draw surface description struct
-DDBLTFX              ddbltfx;              // used to fill
-DDSCAPS2             ddscaps;              // a direct draw surface capabilities struct
-HRESULT              ddrval;               // result back from dd calls
-UCHAR                *primary_buffer = NULL; // primary video buffer
-UCHAR                *back_buffer    = NULL; // secondary back buffer
-int                  primary_lpitch  = 0;    // memory line pitch for primary buffer
-int                  back_lpitch     = 0;    // memory line pitch for back buffer
-BITMAP_FILE          bitmap8bit;             // a 8 bit bitmap file
-BITMAP_FILE          bitmap16bit;            // a 16 bit bitmap file
-BITMAP_FILE          bitmap24bit;            // a 24 bit bitmap file
+PALETTEENTRY         palette[MAX_COLORS_PALETTE];       // color palette
+PALETTEENTRY         save_palette[MAX_COLORS_PALETTE];  // used to save palettes
+DDSURFACEDESC2       ddsd;                              // a direct draw surface description struct
+DDBLTFX              ddbltfx;                           // used to fill
+DDSCAPS2             ddscaps;                           // a direct draw surface capabilities struct
+HRESULT              ddrval;                            // result back from dd calls
+UCHAR                *primary_buffer    = NULL;         // primary video buffer
+UCHAR                *back_buffer       = NULL;         // secondary back buffer
+int                  primary_lpitch     = 0;            // memory line pitch for primary buffer
+int                  back_lpitch        = 0;            // memory line pitch for back buffer
+BITMAP_FILE          bitmap8bit;                        // a 8 bit bitmap file
+BITMAP_FILE          bitmap16bit;                       // a 16 bit bitmap file
+BITMAP_FILE          bitmap24bit;                       // a 24 bit bitmap file
 
-DWORD                start_clock_count = 0;     // used for timing
-int                  windowed_mode     = FALSE; // tracks if dd is windowed or not
+DWORD                start_clock_count  = 0;            // used for timing
+int                  windowed_mode      = FALSE;        // tracks if dd is windowed or not
 
 // these defined the general clipping rectangle
 int min_clip_x = 0,                             // clipping rectangle 
@@ -80,15 +80,14 @@ int min_clip_x = 0,                             // clipping rectangle
     max_clip_y = (SCREEN_HEIGHT-1);
 
 // these are overwritten globally by DDraw_Init()
-int screen_width    = SCREEN_WIDTH,            // width of screen
-    screen_height   = SCREEN_HEIGHT,           // height of screen
-    screen_bpp      = SCREEN_BPP,              // bits per pixel
-    screen_windowed = 0;                       // is this a windowed app?    
+int screen_width    = SCREEN_WIDTH,             // width of screen
+    screen_height   = SCREEN_HEIGHT,            // height of screen
+    screen_bpp      = SCREEN_BPP,               // bits per pixel
+    screen_windowed = 0;                        // is this a windowed app?    
 
-int dd_pixel_format = DD_PIXEL_FORMAT565;  // default pixel format
+static DDPIXELFORMAT back_pixel_format;
+int dd_pixel_format = DD_PIXEL_FORMAT565;       // default pixel format
 
-int window_client_x0   = 0;   // used to track the starting (x,y) client area for
-int window_client_y0   = 0;   // for windowed mode directdraw operations
 
 // storage for our lookup tables
 float cos_look[361]; // 1 extra element so we can store 0-360 inclusive
@@ -98,73 +97,73 @@ float sin_look[361];
 USHORT (*RGB16Bit)(int r, int g, int b) = NULL;
 
 // conditionally compilation for engine stats
-int debug_total_polys_per_frame = 0;
-int debug_polys_lit_per_frame = 0;
-int debug_polys_clipped_per_frame = 0;
-int debug_polys_rendered_per_frame = 0;
-int debug_backfaces_removed_per_frame = 0;
-int debug_objects_removed_per_frame = 0;
-int debug_total_transformations_per_frame = 0;
+int debug_total_polys_per_frame             = 0;
+int debug_polys_lit_per_frame               = 0;
+int debug_polys_clipped_per_frame           = 0;
+int debug_polys_rendered_per_frame          = 0;
+int debug_backfaces_removed_per_frame       = 0;
+int debug_objects_removed_per_frame         = 0;
+int debug_total_transformations_per_frame   = 0;
 
 // FUNCTIONS //////////////////////////////////////////////
 
 USHORT RGB16Bit565(int r, int g, int b)
 {
-// this function simply builds a 5.6.5 format 16 bit pixel
-// assumes input is RGB 0-255 each channel
-r>>=3; g>>=2; b>>=3;
-return(_RGB16BIT565((r),(g),(b)));
+    // this function simply builds a 5.6.5 format 16 bit pixel
+    // assumes input is RGB 0-255 each channel
+    r>>=3; g>>=2; b>>=3;
 
+    return(_RGB16BIT565((r),(g),(b)));
 } // end RGB16Bit565
 
 //////////////////////////////////////////////////////////
 
 USHORT RGB16Bit555(int r, int g, int b)
 {
-// this function simply builds a 5.5.5 format 16 bit pixel
-// assumes input is RGB 0-255 each channel
-r>>=3; g>>=3; b>>=3;
-return(_RGB16BIT555((r),(g),(b)));
+    // this function simply builds a 5.5.5 format 16 bit pixel
+    // assumes input is RGB 0-255 each channel
+    r>>=3; g>>=3; b>>=3;
 
+    return(_RGB16BIT555((r),(g),(b)));
 } // end RGB16Bit555
 
 //////////////////////////////////////////////////////////
 #if 0 
-inline void Mem_Set_WORD(void *dest, USHORT data, int count)
-{
-// this function fills or sets unsigned 16-bit aligned memory
-// count is number of words
+    inline void Mem_Set_WORD(void *dest, USHORT data, int count)
+    {
+        // this function fills or sets unsigned 16-bit aligned memory
+        // count is number of words
 
-//Write_Error("{");
+        //Write_Error("{");
 
-_asm 
-    { 
-    mov edi, dest   ; edi points to destination memory
-    mov ecx, count  ; number of 16-bit words to move
-    mov ax,  data   ; 16-bit data
-    rep stosw       ; move data
-    } // end asm
+        _asm 
+            { 
+            mov edi, dest   ; edi points to destination memory
+            mov ecx, count  ; number of 16-bit words to move
+            mov ax,  data   ; 16-bit data
+            rep stosw       ; move data
+            } // end asm
 
-//Write_Error("}");
+        //Write_Error("}");
 
-} // end Mem_Set_WORD
+    } // end Mem_Set_WORD
 
-///////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////
 
-inline void Mem_Set_QUAD(void *dest, UINT data, int count)
-{
-// this function fills or sets unsigned 32-bit aligned memory
-// count is number of quads
+    inline void Mem_Set_QUAD(void *dest, UINT data, int count)
+    {
+        // this function fills or sets unsigned 32-bit aligned memory
+        // count is number of quads
 
-_asm 
-    { 
-    mov edi, dest   ; edi points to destination memory
-    mov ecx, count  ; number of 32-bit words to move
-    mov eax, data   ; 32-bit data
-    rep stosd       ; move data
-    } // end asm
+        _asm 
+            { 
+            mov edi, dest   ; edi points to destination memory
+            mov ecx, count  ; number of 32-bit words to move
+            mov eax, data   ; 32-bit data
+            rep stosd       ; move data
+            } // end asm
 
-} // end Mem_Set_QUAD
+    } // end Mem_Set_QUAD
 #endif
 //////////////////////////////////////////////////////////
 
@@ -178,93 +177,93 @@ int Create_BOB(BOB_PTR bob,           // the bob to create
                int bpp)                // bits per pixel
 
 {
-// Create the BOB object, note that all BOBs 
-// are created as offscreen surfaces in VRAM as the
-// default, if you want to use system memory then
-// set flags equal to:
-// DDSCAPS_SYSTEMMEMORY 
-// for video memory you can create either local VRAM surfaces or AGP 
-// surfaces via the second set of constants shown below in the regular expression
-// DDSCAPS_VIDEOMEMORY | (DDSCAPS_NONLOCALVIDMEM | DDSCAPS_LOCALVIDMEM ) 
+    // Create the BOB object, note that all BOBs 
+    // are created as offscreen surfaces in VRAM as the
+    // default, if you want to use system memory then
+    // set flags equal to:
+    // DDSCAPS_SYSTEMMEMORY 
+    // for video memory you can create either local VRAM surfaces or AGP 
+    // surfaces via the second set of constants shown below in the regular expression
+    // DDSCAPS_VIDEOMEMORY | (DDSCAPS_NONLOCALVIDMEM | DDSCAPS_LOCALVIDMEM ) 
 
 
-DDSURFACEDESC2 ddsd; // used to create surface
-int index;           // looping var
+    DDSURFACEDESC2 ddsd; // used to create surface
+    int index;           // looping var
 
-// set state and attributes of BOB
-bob->state          = BOB_STATE_ALIVE;
-bob->attr           = attr;
-bob->anim_state     = 0;
-bob->counter_1      = 0;     
-bob->counter_2      = 0;
-bob->max_count_1    = 0;
-bob->max_count_2    = 0;
+    // set state and attributes of BOB
+    bob->state          = BOB_STATE_ALIVE;
+    bob->attr           = attr;
+    bob->anim_state     = 0;
+    bob->counter_1      = 0;     
+    bob->counter_2      = 0;
+    bob->max_count_1    = 0;
+    bob->max_count_2    = 0;
 
-bob->curr_frame     = 0;
-bob->num_frames     = num_frames;
-bob->bpp            = bpp;
-bob->curr_animation = 0;
-bob->anim_counter   = 0;
-bob->anim_index     = 0;
-bob->anim_count_max = 0; 
-bob->x              = x;
-bob->y              = y;
-bob->xv             = 0;
-bob->yv             = 0;
+    bob->curr_frame     = 0;
+    bob->num_frames     = num_frames;
+    bob->bpp            = bpp;
+    bob->curr_animation = 0;
+    bob->anim_counter   = 0;
+    bob->anim_index     = 0;
+    bob->anim_count_max = 0; 
+    bob->x              = x;
+    bob->y              = y;
+    bob->xv             = 0;
+    bob->yv             = 0;
 
-// set dimensions of the new bitmap surface
-bob->width  = width;
-bob->height = height;
+    // set dimensions of the new bitmap surface
+    bob->width  = width;
+    bob->height = height;
 
-// set all images to null
-for (index=0; index<MAX_BOB_FRAMES; index++)
-    bob->images[index] = NULL;
+    // set all images to null
+    for (index=0; index<MAX_BOB_FRAMES; index++)
+        bob->images[index] = NULL;
 
-// set all animations to null
-for (index=0; index<MAX_BOB_ANIMATIONS; index++)
-    bob->animations[index] = NULL;
+    // set all animations to null
+    for (index=0; index<MAX_BOB_ANIMATIONS; index++)
+        bob->animations[index] = NULL;
 
-#if 0
-// make sure surface width is a multiple of 8, some old version of dd like that
-// now, it's unneeded...
-bob->width_fill = ((width%8!=0) ? (8-width%8) : 0);
-Write_Error("\nCreate BOB: width_fill=%d",bob->width_fill);
-#endif
+    #if 0
+        // make sure surface width is a multiple of 8, some old version of dd like that
+        // now, it's unneeded...
+        bob->width_fill = ((width%8!=0) ? (8-width%8) : 0);
+        Write_Error("\nCreate BOB: width_fill=%d",bob->width_fill);
+    #endif
 
-// now create each surface
-for (index=0; index<bob->num_frames; index++)
-    {
-    // set to access caps, width, and height
-    memset(&ddsd,0,sizeof(ddsd));
-    ddsd.dwSize  = sizeof(ddsd);
-    ddsd.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
+    // now create each surface
+    for (index=0; index<bob->num_frames; index++)
+        {
+            // set to access caps, width, and height
+            memset(&ddsd,0,sizeof(ddsd));
+            ddsd.dwSize  = sizeof(ddsd);
+            ddsd.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
 
-    ddsd.dwWidth  = bob->width + bob->width_fill;
-    ddsd.dwHeight = bob->height;
+            ddsd.dwWidth  = bob->width + bob->width_fill;
+            ddsd.dwHeight = bob->height;
 
-    // set surface to offscreen plain
-    ddsd.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | mem_flags;
+            // set surface to offscreen plain
+            ddsd.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | mem_flags;
 
-    // create the surfaces, return failure if problem
-    if (FAILED(lpdd->CreateSurface(&ddsd,&(bob->images[index]),NULL)))
-        return(0);
+            // create the surfaces, return failure if problem
+            if (FAILED(lpdd->CreateSurface(&ddsd,&(bob->images[index]),NULL)))
+                return(0);
 
-    // set color key to default color 000
-    // note that if this is a 8bit bob then palette index 0 will be 
-    // transparent by default
-    // note that if this is a 16bit bob then RGB value 000 will be 
-    // transparent
-    DDCOLORKEY color_key; // used to set color key
-    color_key.dwColorSpaceLowValue  = color_key_value;
-    color_key.dwColorSpaceHighValue = color_key_value;
+            // set color key to default color 000
+            // note that if this is a 8bit bob then palette index 0 will be 
+            // transparent by default
+            // note that if this is a 16bit bob then RGB value 000 will be 
+            // transparent
+            DDCOLORKEY color_key; // used to set color key
+            color_key.dwColorSpaceLowValue  = color_key_value;
+            color_key.dwColorSpaceHighValue = color_key_value;
 
-    // now set the color key for source blitting
-    (bob->images[index])->SetColorKey(DDCKEY_SRCBLT, &color_key);
+            // now set the color key for source blitting
+            (bob->images[index])->SetColorKey(DDCKEY_SRCBLT, &color_key);
     
-    } // end for index
+        } // end for index
 
-// return success
-return(1);
+    // return success
+    return(1);
 
 } // end Create_BOB
 
@@ -512,61 +511,61 @@ int Load_Frame_BOB(BOB_PTR bob, // bob to load with data
                    int mode)        // if 0 then cx,cy is cell position, else 
                                     // cx,cy are absolute coords
 {
-// this function extracts a bitmap out of a bitmap file
+    // this function extracts a bitmap out of a bitmap file
 
-DDSURFACEDESC2 ddsd;  //  direct draw surface description 
+    DDSURFACEDESC2 ddsd;  //  direct draw surface description 
 
-// is this a valid bob
-if (!bob)
-   return(0);
+    // is this a valid bob
+    if (!bob)
+       return(0);
 
-UCHAR *source_ptr,   // working pointers
-      *dest_ptr;
+    UCHAR *source_ptr,   // working pointers
+          *dest_ptr;
 
-// test the mode of extraction, cell based or absolute
-if (mode==BITMAP_EXTRACT_MODE_CELL)
-   {
-   // re-compute x,y
-   cx = cx*(bob->width+1) + 1;
-   cy = cy*(bob->height+1) + 1;
-   } // end if
+    // test the mode of extraction, cell based or absolute
+    if (mode==BITMAP_EXTRACT_MODE_CELL)
+       {
+       // re-compute x,y
+       cx = cx*(bob->width+1) + 1;
+       cy = cy*(bob->height+1) + 1;
+       } // end if
 
-// extract bitmap data
-source_ptr = bitmap->buffer + cy*bitmap->bitmapinfoheader.biWidth+cx;
+    // extract bitmap data
+    source_ptr = bitmap->buffer + cy*bitmap->bitmapinfoheader.biWidth+cx;
 
-// get the addr to destination surface memory
+    // get the addr to destination surface memory
 
-// set size of the structure
-ddsd.dwSize = sizeof(ddsd);
+    // set size of the structure
+    ddsd.dwSize = sizeof(ddsd);
 
-// lock the display surface
-(bob->images[frame])->Lock(NULL,
-                           &ddsd,
-                           DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,
-                           NULL);
+    // lock the display surface
+    (bob->images[frame])->Lock(NULL,
+                               &ddsd,
+                               DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,
+                               NULL);
 
-// assign a pointer to the memory surface for manipulation
-dest_ptr = (UCHAR *)ddsd.lpSurface;
+    // assign a pointer to the memory surface for manipulation
+    dest_ptr = (UCHAR *)ddsd.lpSurface;
 
-// iterate thru each scanline and copy bitmap
-for (int index_y=0; index_y<bob->height; index_y++)
-    {
-    // copy next line of data to destination
-    memcpy(dest_ptr, source_ptr,bob->width);
+    // iterate thru each scanline and copy bitmap
+    for (int index_y=0; index_y<bob->height; index_y++)
+        {
+        // copy next line of data to destination
+        memcpy(dest_ptr, source_ptr,bob->width);
 
-    // advance pointers
-    dest_ptr   += (ddsd.lPitch); // (bob->width+bob->width_fill);
-    source_ptr += bitmap->bitmapinfoheader.biWidth;
-    } // end for index_y
+        // advance pointers
+        dest_ptr   += (ddsd.lPitch); // (bob->width+bob->width_fill);
+        source_ptr += bitmap->bitmapinfoheader.biWidth;
+        } // end for index_y
 
-// unlock the surface 
-(bob->images[frame])->Unlock(NULL);
+    // unlock the surface 
+    (bob->images[frame])->Unlock(NULL);
 
-// set state to loaded
-bob->attr |= BOB_ATTR_LOADED;
+    // set state to loaded
+    bob->attr |= BOB_ATTR_LOADED;
 
-// return success
-return(1);
+    // return success
+    return(1);
 
 } // end Load_Frame_BOB
 
@@ -579,61 +578,61 @@ int Load_Frame_BOB16(BOB_PTR bob, // bob to load with data
                      int mode)        // if 0 then cx,cy is cell position, else 
                                     // cx,cy are absolute coords
 {
-// this function extracts a 16-bit bitmap out of a 16-bit bitmap file
+    // this function extracts a 16-bit bitmap out of a 16-bit bitmap file
 
-DDSURFACEDESC2 ddsd;  //  direct draw surface description 
+    DDSURFACEDESC2 ddsd;  //  direct draw surface description 
 
-// is this a valid bob
-if (!bob)
-   return(0);
+    // is this a valid bob
+    if (!bob)
+       return(0);
 
-USHORT *source_ptr,   // working pointers
-       *dest_ptr;
+    USHORT *source_ptr,   // working pointers
+           *dest_ptr;
 
-// test the mode of extraction, cell based or absolute
-if (mode==BITMAP_EXTRACT_MODE_CELL)
-   {
-   // re-compute x,y
-   cx = cx*(bob->width+1) + 1;
-   cy = cy*(bob->height+1) + 1;
-   } // end if
+    // test the mode of extraction, cell based or absolute
+    if (mode==BITMAP_EXTRACT_MODE_CELL)
+       {
+       // re-compute x,y
+       cx = cx*(bob->width+1) + 1;
+       cy = cy*(bob->height+1) + 1;
+       } // end if
 
-// extract bitmap data
-source_ptr = (USHORT *)bitmap->buffer + cy*bitmap->bitmapinfoheader.biWidth+cx;
+    // extract bitmap data
+    source_ptr = (USHORT *)bitmap->buffer + cy*bitmap->bitmapinfoheader.biWidth+cx;
 
-// get the addr to destination surface memory
+    // get the addr to destination surface memory
 
-// set size of the structure
-ddsd.dwSize = sizeof(ddsd);
+    // set size of the structure
+    ddsd.dwSize = sizeof(ddsd);
 
-// lock the display surface
-(bob->images[frame])->Lock(NULL,
-                           &ddsd,
-                           DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,
-                           NULL);
+    // lock the display surface
+    (bob->images[frame])->Lock(NULL,
+                               &ddsd,
+                               DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,
+                               NULL);
 
-// assign a pointer to the memory surface for manipulation
-dest_ptr = (USHORT *)ddsd.lpSurface;
+    // assign a pointer to the memory surface for manipulation
+    dest_ptr = (USHORT *)ddsd.lpSurface;
 
-// iterate thru each scanline and copy bitmap
-for (int index_y=0; index_y<bob->height; index_y++)
-    {
-    // copy next line of data to destination
-    memcpy(dest_ptr, source_ptr,(bob->width*2));
+    // iterate thru each scanline and copy bitmap
+    for (int index_y=0; index_y<bob->height; index_y++)
+        {
+        // copy next line of data to destination
+        memcpy(dest_ptr, source_ptr,(bob->width*2));
 
-    // advance pointers
-    dest_ptr   += (ddsd.lPitch >> 1); 
-    source_ptr += bitmap->bitmapinfoheader.biWidth;
-    } // end for index_y
+        // advance pointers
+        dest_ptr   += (ddsd.lPitch >> 1); 
+        source_ptr += bitmap->bitmapinfoheader.biWidth;
+        } // end for index_y
 
-// unlock the surface 
-(bob->images[frame])->Unlock(NULL);
+    // unlock the surface 
+    (bob->images[frame])->Unlock(NULL);
 
-// set state to loaded
-bob->attr |= BOB_ATTR_LOADED;
+    // set state to loaded
+    bob->attr |= BOB_ATTR_LOADED;
 
-// return success
-return(1);
+    // return success
+    return(1);
 
 } // end Load_Frame_BOB16
 
@@ -816,7 +815,7 @@ for (int index=0; index<num_frames; index++)
     bob->animations[anim_index][index] = sequence[index];
 
 // set the end of the list to a -1
-bob->animations[anim_index][index] = -1;
+bob->animations[anim_index][num_frames] = -1;
 
 // return success
 return(1);
@@ -971,209 +970,205 @@ return(0);
 
 int DDraw_Init(int width, int height, int bpp, int windowed)
 {
-// this function initializes directdraw
-int index; // looping variable
+	// this function initializes directdraw
+	int index; // looping variable
 
-// create IDirectDraw interface 7.0 object and test for error
-if (FAILED(DirectDrawCreateEx(NULL, (void **)&lpdd, IID_IDirectDraw7, NULL)))
-   return(0);
+	// create IDirectDraw interface 7.0 object and test for error
+	if (FAILED(DirectDrawCreateEx(NULL, (void**)&lpdd, IID_IDirectDraw7, NULL)))
+		return(0);
 
-// based on windowed or fullscreen set coorperation level
-if (windowed)
-   {
-   // set cooperation level to windowed mode 
-   if (FAILED(lpdd->SetCooperativeLevel(main_window_handle,DDSCL_NORMAL)))
-       return(0);
+	// based on windowed or fullscreen set coorperation level
+	if (windowed)
+	{
+		// set cooperation level to windowed mode 
+		if (FAILED(lpdd->SetCooperativeLevel(main_window_handle, DDSCL_NORMAL)))
+			return(0);
 
-   } // end if
-else
-   {
-   // set cooperation level to fullscreen mode 
-   if (FAILED(lpdd->SetCooperativeLevel(main_window_handle,
-              DDSCL_ALLOWMODEX | DDSCL_FULLSCREEN | 
-              DDSCL_EXCLUSIVE | DDSCL_ALLOWREBOOT | DDSCL_MULTITHREADED )))
-       return(0);
+	} // end if
+	else
+	{
+		// set cooperation level to fullscreen mode 
+		if (FAILED(lpdd->SetCooperativeLevel(main_window_handle, DDSCL_FULLSCREEN |
+			DDSCL_EXCLUSIVE | DDSCL_ALLOWREBOOT | DDSCL_MULTITHREADED)))
+			return(0);
 
-   // set the display mode
-   if (FAILED(lpdd->SetDisplayMode(width,height,bpp,0,0)))
-      return(0);
+		// set the display mode
+		if (FAILED(lpdd->SetDisplayMode(width, height, bpp, 0, 0)))
+			return(0);
 
-   } // end else
+	} // end else
 
-// set globals
-screen_height   = height;
-screen_width    = width;
-screen_bpp      = bpp;
-screen_windowed = windowed;
+    // set globals
+	screen_height = height;
+	screen_width = width;
+	screen_bpp = bpp;
+	screen_windowed = windowed;
 
-// Create the primary surface
-memset(&ddsd,0,sizeof(ddsd));
-ddsd.dwSize = sizeof(ddsd);
+	// Create the primary surface
+	memset(&ddsd, 0, sizeof(ddsd));
+	ddsd.dwSize = sizeof(ddsd);
 
-// we need to let dd know that we want a complex 
-// flippable surface structure, set flags for that
-if (!screen_windowed)
-   {
-   // fullscreen mode
-   ddsd.dwFlags = DDSD_CAPS | DDSD_BACKBUFFERCOUNT;
-   ddsd.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_FLIP | DDSCAPS_COMPLEX;
-   
-   // set the backbuffer count to 0 for windowed mode
-   // 1 for fullscreen mode, 2 for triple buffering
-   ddsd.dwBackBufferCount = 1;
-   } // end if
-else
-   {
-   // windowed mode
-   ddsd.dwFlags = DDSD_CAPS;
-   ddsd.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
+	// we need to let dd know that we want a complex 
+	// flippable surface structure, set flags for that
+	if (!screen_windowed)
+	{
+		// fullscreen mode
+		ddsd.dwFlags = DDSD_CAPS | DDSD_BACKBUFFERCOUNT;
+		ddsd.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE | DDSCAPS_FLIP | DDSCAPS_COMPLEX;
 
-   // set the backbuffer count to 0 for windowed mode
-   // 1 for fullscreen mode, 2 for triple buffering
-   ddsd.dwBackBufferCount = 0;
-   } // end else
+		// set the backbuffer count to 0 for windowed mode
+		// 1 for fullscreen mode, 2 for triple buffering
+		ddsd.dwBackBufferCount = 1;
+	} // end if
+	else
+	{
+		// windowed mode
+		ddsd.dwFlags = DDSD_CAPS;
+		ddsd.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
 
-// create the primary surface
-lpdd->CreateSurface(&ddsd,&lpddsprimary,NULL);
+		// set the backbuffer count to 0 for windowed mode
+		// 1 for fullscreen mode, 2 for triple buffering
+		ddsd.dwBackBufferCount = 0;
+	} // end else
 
-// get the pixel format of the primary surface
-DDPIXELFORMAT ddpf; // used to get pixel format
+    // create the primary surface
+	if (FAILED(lpdd->CreateSurface(&ddsd, &lpddsprimary, NULL)))
+		return 0;
 
-// initialize structure
-DDRAW_INIT_STRUCT(ddpf);
+	// get the pixel format of the primary surface
+	DDPIXELFORMAT ddpf; // used to get pixel format
 
-// query the format from primary surface
-lpddsprimary->GetPixelFormat(&ddpf);
+	// initialize structure
+	DDRAW_INIT_STRUCT(ddpf);
 
-// based on masks determine if system is 5.6.5 or 5.5.5
-//RGB Masks for 5.6.5 mode
-//DDPF_RGB  16 R: 0x0000F800  
-//             G: 0x000007E0  
-//             B: 0x0000001F  
+	// query the format from primary surface
+	if (FAILED(lpddsprimary->GetPixelFormat(&ddpf)))
+		return 0;
 
-//RGB Masks for 5.5.5 mode
-//DDPF_RGB  16 R: 0x00007C00  
-//             G: 0x000003E0  
-//             B: 0x0000001F  
-// test for 6 bit green mask)
-//if (ddpf.dwGBitMask == 0x000007E0)
-//   dd_pixel_format = DD_PIXEL_FORMAT565;
+	dd_pixel_format = ddpf.dwRGBBitCount;
+	if (dd_pixel_format == 16 && ddpf.dwGBitMask == 0x03e0)
+		dd_pixel_format = DD_PIXEL_FORMAT555;
+	RGB16Bit = dd_pixel_format == DD_PIXEL_FORMAT555 ? RGB16Bit555 : RGB16Bit565;
 
-// use number of bits, better method
-dd_pixel_format = ddpf.dwRGBBitCount;
+	// only need a backbuffer for fullscreen modes
+	if (!screen_windowed)
+	{
+		// query for the backbuffer i.e the secondary surface
+		ddscaps.dwCaps = DDSCAPS_BACKBUFFER;
 
-Write_Error("\npixel format = %d",dd_pixel_format);
+		if (FAILED(lpddsprimary->GetAttachedSurface(&ddscaps, &lpddsback)))
+			return(0);
 
-// set up conversion macros, so you don't have to test which one to use
-if (dd_pixel_format == DD_PIXEL_FORMAT555)
-   {
-   RGB16Bit = RGB16Bit555;
-   Write_Error("\npixel format = 5.5.5");
-   } // end if
-else
-   {
-   RGB16Bit = RGB16Bit565;
-   Write_Error("\npixel format = 5.6.5");
-   } // end else
+	} // end if
+	else
+	{
+		// must be windowed, so create a double buffer that will be blitted
+		// rather than flipped as in full screen mode
+		lpddsback = DDraw_Create_Surface(width, height, DDSCAPS_SYSTEMMEMORY); // int mem_flags, USHORT color_key_flag);
 
-// only need a backbuffer for fullscreen modes
-if (!screen_windowed)
-   {
-   // query for the backbuffer i.e the secondary surface
-   ddscaps.dwCaps = DDSCAPS_BACKBUFFER;
+	} // end else
 
-   if (FAILED(lpddsprimary->GetAttachedSurface(&ddscaps,&lpddsback)))
-      return(0);
+	if (!lpddsback)
+		return 0;
 
-   } // end if
-else
-   {
-   // must be windowed, so create a double buffer that will be blitted
-   // rather than flipped as in full screen mode
-   lpddsback = DDraw_Create_Surface(width, height, DDSCAPS_SYSTEMMEMORY); // int mem_flags, USHORT color_key_flag);
+	if (bpp == 32)
+	{
+		DDPIXELFORMAT back_format = {};
+		back_format.dwSize = sizeof(back_format);
+		if (FAILED(lpddsback->GetPixelFormat(&back_format)) ||
+			!(back_format.dwFlags & DDPF_RGB) || back_format.dwRGBBitCount != 32 ||
+			back_format.dwRBitMask != ddpf.dwRBitMask ||
+			back_format.dwGBitMask != ddpf.dwGBitMask ||
+			back_format.dwBBitMask != ddpf.dwBBitMask)
+		    {
+			    Write_Error("\nCould not match the desktop with a 32-bit RGB back buffer.");
+			    return 0;
+		    }
+		back_pixel_format = back_format;
+		Write_Error("\n32-bit back buffer masks: R=%08lX G=%08lX B=%08lX",
+			back_format.dwRBitMask, back_format.dwGBitMask, back_format.dwBBitMask);
+	}
 
-   } // end else
+	// create a palette only if 8bit mode
+	if (screen_bpp == DD_PIXEL_FORMAT8)
+	{
+		// create and attach palette
+		// clear all entries, defensive programming
+		memset(palette, 0, MAX_COLORS_PALETTE * sizeof(PALETTEENTRY));
 
-// create a palette only if 8bit mode
-if (screen_bpp==DD_PIXEL_FORMAT8)
-{
-// create and attach palette
-// clear all entries, defensive programming
-memset(palette,0,MAX_COLORS_PALETTE*sizeof(PALETTEENTRY));
+		// load a pre-made "good" palette off disk
+		Load_Palette_From_File(DEFAULT_PALETTE_FILE, palette);
 
-// load a pre-made "good" palette off disk
-Load_Palette_From_File(DEFAULT_PALETTE_FILE, palette);
+		// load and attach the palette, test for windowed mode
+		if (screen_windowed)
+		{
+			// in windowed mode, so the first 10 and last 10 entries have
+			// to be slightly modified as does the call to createpalette
+			// reset the peFlags bit to PC_EXPLICIT for the "windows" colors
+			for (index = 0; index < 10; index++)
+				palette[index].peFlags = palette[index + 246].peFlags = PC_EXPLICIT;
 
-// load and attach the palette, test for windowed mode
-if (screen_windowed)
-   {
-   // in windowed mode, so the first 10 and last 10 entries have
-   // to be slightly modified as does the call to createpalette
-   // reset the peFlags bit to PC_EXPLICIT for the "windows" colors
-   for (index=0; index < 10; index++)
-       palette[index].peFlags = palette[index+246].peFlags = PC_EXPLICIT;         
+			// now create the palette object, but disable access to all 256 entries
+			if (FAILED(lpdd->CreatePalette(DDPCAPS_8BIT | DDPCAPS_INITIALIZE,
+				palette, &lpddpal, NULL)))
+				return(0);
 
-   // now create the palette object, but disable access to all 256 entries
-   if (FAILED(lpdd->CreatePalette(DDPCAPS_8BIT | DDPCAPS_INITIALIZE,
-                                  palette,&lpddpal,NULL)))
-   return(0);
+		} // end 
+		else
+		{
+			// in fullscreen mode, so simple create the palette with the default palette
+			// and fill in all 256 entries
+			if (FAILED(lpdd->CreatePalette(DDPCAPS_8BIT | DDPCAPS_INITIALIZE | DDPCAPS_ALLOW256,
+				palette, &lpddpal, NULL)))
+				return(0);
 
-   } // end 
-else
-   {
-   // in fullscreen mode, so simple create the palette with the default palette
-   // and fill in all 256 entries
-   if (FAILED(lpdd->CreatePalette(DDPCAPS_8BIT | DDPCAPS_INITIALIZE | DDPCAPS_ALLOW256,
-                                  palette,&lpddpal,NULL)))
-      return(0);
+		} // end if
 
-   } // end if
+	 // now attach the palette to the primary surface
+		if (FAILED(lpddsprimary->SetPalette(lpddpal)))
+			return(0);
 
-// now attach the palette to the primary surface
-if (FAILED(lpddsprimary->SetPalette(lpddpal)))
-   return(0);
+	} // end if attach palette for 8bit mode
 
-} // end if attach palette for 8bit mode
+	// clear out both primary and secondary surfaces
+	if (screen_windowed)
+	{
+		// only clear backbuffer
+		DDraw_Fill_Surface(lpddsback, 0);
+	} // end if
+	else
+	{
+		// fullscreen, simply clear everything
+		DDraw_Fill_Surface(lpddsprimary, 0);
+		DDraw_Fill_Surface(lpddsback, 0);
+	} // end else
 
-// clear out both primary and secondary surfaces
-if (screen_windowed)
-   {
-   // only clear backbuffer
-   DDraw_Fill_Surface(lpddsback,0);
-   } // end if
-else
-   {
-   // fullscreen, simply clear everything
-   DDraw_Fill_Surface(lpddsprimary,0);
-   DDraw_Fill_Surface(lpddsback,0);
-   } // end else
+ // set software algorithmic clipping region
+	min_clip_x = 0;
+	max_clip_x = screen_width - 1;
+	min_clip_y = 0;
+	max_clip_y = screen_height - 1;
 
-// set software algorithmic clipping region
-min_clip_x = 0;
-max_clip_x = screen_width - 1;
-min_clip_y = 0;
-max_clip_y = screen_height - 1;
+	// setup backbuffer clipper always
+	RECT screen_rect = { 0,0,screen_width,screen_height };
+	lpddclipper = DDraw_Attach_Clipper(lpddsback, 1, &screen_rect);
 
-// setup backbuffer clipper always
-RECT screen_rect = {0,0,screen_width,screen_height};
-lpddclipper = DDraw_Attach_Clipper(lpddsback,1,&screen_rect);
+	// set up windowed mode clipper
+	if (screen_windowed)
+	{
+		// set windowed clipper
+		if (FAILED(lpdd->CreateClipper(0, &lpddclipperwin, NULL)))
+			return(0);
 
-// set up windowed mode clipper
-if (screen_windowed)
-   {
-   // set windowed clipper
-   if (FAILED(lpdd->CreateClipper(0,&lpddclipperwin,NULL)))
-       return(0);
+		if (FAILED(lpddclipperwin->SetHWnd(0, main_window_handle)))
+			return(0);
 
-   if (FAILED(lpddclipperwin->SetHWnd(0, main_window_handle)))
-       return(0);
+		if (FAILED(lpddsprimary->SetClipper(lpddclipperwin)))
+			return(0);
+	} // end if screen windowed
 
-   if (FAILED(lpddsprimary->SetClipper(lpddclipperwin)))
-       return(0);
-   } // end if screen windowed
-
-// return success
-return(1);
+ // return success
+	return(1);
 
 } // end DDraw_Init
 
@@ -1181,34 +1176,34 @@ return(1);
 
 int DDraw_Shutdown(void)
 {
-// this function release all the resources directdraw
-// allocated, mainly to com objects
+    // this function release all the resources directdraw
+    // allocated, mainly to com objects
 
-// release the clippers first
-if (lpddclipper)
-    lpddclipper->Release();
+    // release the clippers first
+    if (lpddclipper)
+        lpddclipper->Release();
 
-if (lpddclipperwin)
-    lpddclipperwin->Release();
+    if (lpddclipperwin)
+        lpddclipperwin->Release();
 
-// release the palette if there is one
-if (lpddpal)
-   lpddpal->Release();
+    // release the palette if there is one
+    if (lpddpal)
+       lpddpal->Release();
 
-// release the secondary surface
-if (lpddsback)
-    lpddsback->Release();
+    // release the secondary surface
+    if (lpddsback)
+        lpddsback->Release();
 
-// release the primary surface
-if (lpddsprimary)
-   lpddsprimary->Release();
+    // release the primary surface
+    if (lpddsprimary)
+       lpddsprimary->Release();
 
-// finally, the main dd object
-if (lpdd)
-    lpdd->Release();
+    // finally, the main dd object
+    if (lpdd)
+        lpdd->Release();
 
-// return success
-return(1);
+    // return success
+    return(1);
 } // end DDraw_Shutdown
 
 ///////////////////////////////////////////////////////////   
@@ -1298,80 +1293,94 @@ LPDIRECTDRAWSURFACE7 DDraw_Create_Surface(int width,
                                           int mem_flags, 
                                           USHORT color_key_value)
 {
-// this function creates an offscreen plain surface
+    // this function creates an offscreen plain surface
 
-DDSURFACEDESC2 ddsd;         // working description
-LPDIRECTDRAWSURFACE7 lpdds;  // temporary surface
+    DDSURFACEDESC2 ddsd;         // working description
+    LPDIRECTDRAWSURFACE7 lpdds;  // temporary surface
     
-// set to access caps, width, and height
-memset(&ddsd,0,sizeof(ddsd));
-ddsd.dwSize  = sizeof(ddsd);
-ddsd.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
+    // set to access caps, width, and height
+    memset(&ddsd,0,sizeof(ddsd));
+    ddsd.dwSize  = sizeof(ddsd);
+    ddsd.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
 
-// set dimensions of the new bitmap surface
-ddsd.dwWidth  =  width;
-ddsd.dwHeight =  height;
+    // set dimensions of the new bitmap surface
+    ddsd.dwWidth  =  width;
+    ddsd.dwHeight =  height;
 
-// set surface to offscreen plain
-ddsd.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | mem_flags;
+    // set surface to offscreen plain
+    ddsd.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | mem_flags;
 
-// create the surface
-if (FAILED(lpdd->CreateSurface(&ddsd,&lpdds,NULL)))
-   return(NULL);
+    // create the surface
+    if (FAILED(lpdd->CreateSurface(&ddsd,&lpdds,NULL)))
+       return(NULL);
 
-// set color key to default color 000
-// note that if this is a 8bit bob then palette index 0 will be 
-// transparent by default
-// note that if this is a 16bit bob then RGB value 000 will be 
-// transparent
-DDCOLORKEY color_key; // used to set color key
-color_key.dwColorSpaceLowValue  = color_key_value;
-color_key.dwColorSpaceHighValue = color_key_value;
+    // set color key to default color 000
+    // note that if this is a 8bit bob then palette index 0 will be 
+    // transparent by default
+    // note that if this is a 16bit bob then RGB value 000 will be 
+    // transparent
+    DDCOLORKEY color_key; // used to set color key
+    color_key.dwColorSpaceLowValue  = color_key_value;
+    color_key.dwColorSpaceHighValue = color_key_value;
 
-// now set the color key for source blitting
-lpdds->SetColorKey(DDCKEY_SRCBLT, &color_key);
+    // now set the color key for source blitting
+    lpdds->SetColorKey(DDCKEY_SRCBLT, &color_key);
 
-// return surface
-return(lpdds);
+    // return surface
+    return(lpdds);
 } // end DDraw_Create_Surface
 
 ///////////////////////////////////////////////////////////   
    
+// Scale an 8-bit channel into the contiguous bits of the surface mask.
+static DWORD Pack_Channel(BYTE channel, DWORD mask)
+{
+    if (!mask)
+        return 0;
+    unsigned shift = 0;
+    while ((mask & 1u) == 0)
+        {
+        mask >>= 1;
+        ++shift;
+        }
+    return static_cast<DWORD>((static_cast<ULONGLONG>(channel) * mask + 127) / 255) << shift;
+}
+
+DWORD DDraw_RGB32(BYTE red, BYTE green, BYTE blue)
+{
+    return Pack_Channel(red, back_pixel_format.dwRBitMask) |
+           Pack_Channel(green, back_pixel_format.dwGBitMask) |
+           Pack_Channel(blue, back_pixel_format.dwBBitMask);
+}
+
 int DDraw_Flip(void)
 {
-// this function flip the primary surface with the secondary surface
+    // this function flip the primary surface with the secondary surface
 
-// test if either of the buffers are locked
-if (primary_buffer || back_buffer)
-   return(0);
+    // test if either of the buffers are locked
+    if (primary_buffer || back_buffer)
+       return(0);
 
-// flip pages
-if (!screen_windowed)
-   while(FAILED(lpddsprimary->Flip(NULL, DDFLIP_WAIT)));
-else
-   {
-   RECT    dest_rect;    // used to compute destination rectangle
+    // flip pages
+    if (!screen_windowed)
+       return SUCCEEDED(lpddsprimary->Flip(NULL, DDFLIP_WAIT));
+    else
+       {
+       RECT client;
+       POINT origin = {};
+       if (!GetClientRect(main_window_handle, &client) ||
+           client.right == 0 || client.bottom == 0 ||
+           !ClientToScreen(main_window_handle, &origin))
+           return 0;
 
-   // get the window's rectangle in screen coordinates
-   GetWindowRect(main_window_handle, &dest_rect);   
+       OffsetRect(&client, origin.x, origin.y);
+       if (FAILED(lpddsprimary->Blt(&client, lpddsback, NULL, DDBLT_WAIT, NULL)))
+           return 0;
 
-   // compute the destination rectangle
-   dest_rect.left   +=window_client_x0;
-   dest_rect.top    +=window_client_y0;
+       } // end if
 
-   dest_rect.right  =dest_rect.left+screen_width-1;
-   dest_rect.bottom =dest_rect.top +screen_height-1;
-
-   // clip the screen coords 
-       
-   // blit the entire back surface to the primary
-   if (FAILED(lpddsprimary->Blt(&dest_rect, lpddsback,NULL,DDBLT_WAIT,NULL)))
-       return(0);    
-
-   } // end if
-
-// return success
-return(1);
+    // return success
+    return(1);
 
 } // end DDraw_Flip
 
@@ -1379,57 +1388,57 @@ return(1);
    
 int DDraw_Wait_For_Vsync(void)
 {
-// this function waits for a vertical blank to begin
+    // this function waits for a vertical blank to begin
     
-lpdd->WaitForVerticalBlank(DDWAITVB_BLOCKBEGIN,0);
+    lpdd->WaitForVerticalBlank(DDWAITVB_BLOCKBEGIN,0);
 
-// return success
-return(1);
+    // return success
+    return(1);
 } // end DDraw_Wait_For_Vsync
 
 ///////////////////////////////////////////////////////////   
    
 int DDraw_Fill_Surface(LPDIRECTDRAWSURFACE7 lpdds, USHORT color, RECT *client)
 {
-DDBLTFX ddbltfx; // this contains the DDBLTFX structure
+    DDBLTFX ddbltfx; // this contains the DDBLTFX structure
 
-// clear out the structure and set the size field 
-DDRAW_INIT_STRUCT(ddbltfx);
+    // clear out the structure and set the size field 
+    DDRAW_INIT_STRUCT(ddbltfx);
 
-// set the dwfillcolor field to the desired color
-ddbltfx.dwFillColor = color; 
+    // set the dwfillcolor field to the desired color
+    ddbltfx.dwFillColor = color; 
 
-// ready to blt to surface
-lpdds->Blt(client,     // ptr to dest rectangle
-           NULL,       // ptr to source surface, NA            
-           NULL,       // ptr to source rectangle, NA
-           DDBLT_COLORFILL | DDBLT_WAIT,   // fill and wait                   
-           &ddbltfx);  // ptr to DDBLTFX structure
+    // ready to blt to surface
+    lpdds->Blt(client,     // ptr to dest rectangle
+               NULL,       // ptr to source surface, NA            
+               NULL,       // ptr to source rectangle, NA
+               DDBLT_COLORFILL | DDBLT_WAIT,   // fill and wait                   
+               &ddbltfx);  // ptr to DDBLTFX structure
 
-// return success
-return(1);
+    // return success
+    return(1);
 } // end DDraw_Fill_Surface
 
 ///////////////////////////////////////////////////////////   
    
 UCHAR *DDraw_Lock_Surface(LPDIRECTDRAWSURFACE7 lpdds, int *lpitch)
 {
-// this function locks the sent surface and returns a pointer to it
+    // this function locks the sent surface and returns a pointer to it
 
-// is this surface valid
-if (!lpdds)
-   return(NULL);
+    // is this surface valid
+    if (!lpdds)
+       return(NULL);
 
-// lock the surface
-DDRAW_INIT_STRUCT(ddsd);
-lpdds->Lock(NULL,&ddsd,DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,NULL); 
+    // lock the surface
+    DDRAW_INIT_STRUCT(ddsd);
+    lpdds->Lock(NULL,&ddsd,DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,NULL); 
 
-// set the memory pitch
-if (lpitch)
-   *lpitch = ddsd.lPitch;
+    // set the memory pitch
+    if (lpitch)
+       *lpitch = ddsd.lPitch;
 
-// return pointer to surface
-return((UCHAR *)ddsd.lpSurface);
+    // return pointer to surface
+    return((UCHAR *)ddsd.lpSurface);
 
 } // end DDraw_Lock_Surface
 
@@ -1437,43 +1446,43 @@ return((UCHAR *)ddsd.lpSurface);
    
 int DDraw_Unlock_Surface(LPDIRECTDRAWSURFACE7 lpdds)
 {
-// this unlocks a general surface
+    // this unlocks a general surface
 
-// is this surface valid
-if (!lpdds)
-   return(0);
+    // is this surface valid
+    if (!lpdds)
+       return(0);
 
-// unlock the surface memory
-lpdds->Unlock(NULL);
+    // unlock the surface memory
+    lpdds->Unlock(NULL);
 
-// return success
-return(1);
+    // return success
+    return(1);
 } // end DDraw_Unlock_Surface
 
 ///////////////////////////////////////////////////////////
 
 UCHAR *DDraw_Lock_Primary_Surface(void)
 {
-// this function locks the priamary surface and returns a pointer to it
-// and updates the global variables primary_buffer, and primary_lpitch
+    // this function locks the priamary surface and returns a pointer to it
+    // and updates the global variables primary_buffer, and primary_lpitch
 
-// is this surface already locked
-if (primary_buffer)
-   {
-   // return to current lock
-   return(primary_buffer);
-   } // end if
+    // is this surface already locked
+    if (primary_buffer)
+       {
+           // return to current lock
+           return(primary_buffer);
+       } // end if
 
-// lock the primary surface
-DDRAW_INIT_STRUCT(ddsd);
-lpddsprimary->Lock(NULL,&ddsd,DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,NULL); 
+    // lock the primary surface
+    DDRAW_INIT_STRUCT(ddsd);
+    lpddsprimary->Lock(NULL,&ddsd,DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,NULL); 
 
-// set globals
-primary_buffer = (UCHAR *)ddsd.lpSurface;
-primary_lpitch = ddsd.lPitch;
+    // set globals
+    primary_buffer = (UCHAR *)ddsd.lpSurface;
+    primary_lpitch = ddsd.lPitch;
 
-// return pointer to surface
-return(primary_buffer);
+    // return pointer to surface
+    return(primary_buffer);
 
 } // end DDraw_Lock_Primary_Surface
 
@@ -1481,47 +1490,53 @@ return(primary_buffer);
    
 int DDraw_Unlock_Primary_Surface(void)
 {
-// this unlocks the primary
+    // this unlocks the primary
 
-// is this surface valid
-if (!primary_buffer)
-   return(0);
+    // is this surface valid
+    if (!primary_buffer)
+       return(0);
 
-// unlock the primary surface
-lpddsprimary->Unlock(NULL);
+    // unlock the primary surface
+    lpddsprimary->Unlock(NULL);
 
-// reset the primary surface
-primary_buffer = NULL;
-primary_lpitch = 0;
+    // reset the primary surface
+    primary_buffer = NULL;
+    primary_lpitch = 0;
 
-// return success
-return(1);
+    // return success
+    return(1);
 } // end DDraw_Unlock_Primary_Surface
 
 //////////////////////////////////////////////////////////
 
 UCHAR *DDraw_Lock_Back_Surface(void)
 {
-// this function locks the secondary back surface and returns a pointer to it
-// and updates the global variables secondary buffer, and back_lpitch
+    // this function locks the secondary back surface and returns a pointer to it
+    // and updates the global variables secondary buffer, and back_lpitch
 
-// is this surface already locked
-if (back_buffer)
-   {
-   // return to current lock
-   return(back_buffer);
-   } // end if
+    // is this surface already locked
+    if (back_buffer)
+       {
+       // return to current lock
+       return(back_buffer);
+       } // end if
 
-// lock the primary surface
-DDRAW_INIT_STRUCT(ddsd);
-lpddsback->Lock(NULL,&ddsd,DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,NULL); 
+    // An exclusive surface can be lost during a focus switch.
+    if (lpddsback->IsLost() == DDERR_SURFACELOST &&
+        FAILED(lpdd->RestoreAllSurfaces()))
+       return NULL;
 
-// set globals
-back_buffer = (UCHAR *)ddsd.lpSurface;
-back_lpitch = ddsd.lPitch;
+    // lock the secondary surface
+    DDRAW_INIT_STRUCT(ddsd);
+    if (FAILED(lpddsback->Lock(NULL,&ddsd,DDLOCK_WAIT | DDLOCK_SURFACEMEMORYPTR,NULL)))
+       return NULL; 
 
-// return pointer to surface
-return(back_buffer);
+    // set globals
+    back_buffer = (UCHAR *)ddsd.lpSurface;
+    back_lpitch = ddsd.lPitch;
+
+    // return pointer to surface
+    return(back_buffer);
 
 } // end DDraw_Lock_Back_Surface
 
@@ -1529,21 +1544,21 @@ return(back_buffer);
    
 int DDraw_Unlock_Back_Surface(void)
 {
-// this unlocks the secondary
+    // this unlocks the secondary
 
-// is this surface valid
-if (!back_buffer)
-   return(0);
+    // is this surface valid
+    if (!back_buffer)
+       return(0);
 
-// unlock the secondary surface
-lpddsback->Unlock(NULL);
+    // unlock the secondary surface
+    lpddsback->Unlock(NULL);
 
-// reset the secondary surface
-back_buffer = NULL;
-back_lpitch = 0;
+    // reset the secondary surface
+    back_buffer = NULL;
+    back_lpitch = 0;
 
-// return success
-return(1);
+    // return success
+    return(1);
 } // end DDraw_Unlock_Back_Surface
 
 ///////////////////////////////////////////////////////////
@@ -2026,9 +2041,10 @@ return(1);
 
 ///////////////////////////////////////////////////////////
 
-int Draw_Line16(int x0, int y0, // starting position 
+template <typename Pixel>
+static int Draw_Line(int x0, int y0, // starting position 
                 int x1, int y1, // ending position
-                int color,     // color index
+                Pixel color,   // packed pixel color
                 UCHAR *vb_start, int lpitch) // video buffer and memory pitch
 {
 // this function draws a line from xo,yo to x1,y1 using differential error
@@ -2043,10 +2059,11 @@ int dx,             // difference in x's
     error,          // the discriminant i.e. error i.e. decision variable
     index;          // used for looping
 
-int lpitch_2 = lpitch >> 1; // USHORT strided lpitch
+const int stride = lpitch / static_cast<int>(sizeof(Pixel));
 
-// pre-compute first pixel address in video buffer based on 16bit data
-USHORT *vb_start2 = (USHORT *)vb_start + x0 + y0*lpitch_2;
+// Convert byte pitch to pixels, then compute the first pixel index.
+Pixel* pixels = reinterpret_cast<Pixel*>(vb_start);
+int offset = x0 + y0 * stride;
 
 // compute horizontal and vertical deltas
 dx = x1-x0;
@@ -2069,11 +2086,11 @@ else
 
 if (dy>=0)
    {
-   y_inc = lpitch_2;
+   y_inc = stride;
    } // end if line is moving down
 else
    {
-   y_inc = -lpitch_2;
+   y_inc = -stride;
    dy    = -dy;  // need absolute value
 
    } // end else moving up
@@ -2092,7 +2109,7 @@ if (dx > dy)
    for (index=0; index <= dx; index++)
        {
        // set the pixel
-       *vb_start2 = (USHORT)color;
+       pixels[offset] = color;
 
        // test if error has overflowed
        if (error >= 0) 
@@ -2100,7 +2117,7 @@ if (dx > dy)
           error-=dx2;
 
           // move to next line
-          vb_start2+=y_inc;
+          offset+=y_inc;
 
 	   } // end if error overflowed
 
@@ -2108,7 +2125,7 @@ if (dx > dy)
        error+=dy2;
 
        // move to the next pixel
-       vb_start2+=x_inc;
+       offset+=x_inc;
 
        } // end for
 
@@ -2122,7 +2139,7 @@ else
    for (index=0; index <= dy; index++)
        {
        // set the pixel
-       *vb_start2 = (USHORT)color;
+       pixels[offset] = color;
 
        // test if error overflowed
        if (error >= 0)
@@ -2130,7 +2147,7 @@ else
           error-=dy2;
 
           // move to next line
-          vb_start2+=x_inc;
+          offset+=x_inc;
 
           } // end if error overflowed
 
@@ -2138,7 +2155,7 @@ else
        error+=dx2;
 
        // move to the next pixel
-       vb_start2+=y_inc;
+       offset+=y_inc;
 
        } // end for
 
@@ -2147,33 +2164,44 @@ else
 // return success
 return(1);
 
-} // end Draw_Line16
+}
+
+int Draw_Line16(int x0, int y0, int x1, int y1, int color, UCHAR* buffer, int pitch)
+{
+    return Draw_Line(x0, y0, x1, y1, static_cast<USHORT>(color), buffer, pitch);
+}
+
+int Draw_Clip_Line32(int x0, int y0, int x1, int y1, DWORD color, UCHAR* buffer, int pitch)
+{
+    if (Clip_Line(x0, y0, x1, y1))
+        Draw_Line(x0, y0, x1, y1, color, buffer, pitch);
+    return 1;
+}
+
 
 ///////////////////////////////////////////////////////////
 
-int Draw_Pixel(int x, int y,int color,
-               UCHAR *video_buffer, int lpitch)
+int Draw_Pixel(int x, int y,int color, UCHAR *video_buffer, int lpitch)
 {
-// this function plots a single pixel at x,y with color
+    // this function plots a single pixel at x,y with color
 
-video_buffer[x + y*lpitch] = color;
+    video_buffer[x + y*lpitch] = color;
 
-// return success
-return(1);
+    // return success
+    return(1);
 
 } // end Draw_Pixel
 
 ///////////////////////////////////////////////////////////   
    
-int Draw_Pixel16(int x, int y,int color,
-                        UCHAR *video_buffer, int lpitch)
+int Draw_Pixel16(int x, int y,int color, UCHAR *video_buffer, int lpitch)
 {
-// this function plots a single pixel at x,y with color
+    // this function plots a single pixel at x,y with color
 
-((USHORT *)video_buffer)[x + y*(lpitch >> 1)] = color;
+    ((USHORT *)video_buffer)[x + y*(lpitch >> 1)] = color;
 
-// return success
-return(1);
+    // return success
+    return(1);
 
 } // end Draw_Pixel16
 
@@ -2183,32 +2211,32 @@ return(1);
 int Draw_Rectangle(int x1, int y1, int x2, int y2, int color,
                    LPDIRECTDRAWSURFACE7 lpdds)
 {
-// this function uses directdraw to draw a filled rectangle
+    // this function uses directdraw to draw a filled rectangle
 
-DDBLTFX ddbltfx; // this contains the DDBLTFX structure
-RECT fill_area;  // this contains the destination rectangle
+    DDBLTFX ddbltfx; // this contains the DDBLTFX structure
+    RECT fill_area;  // this contains the destination rectangle
 
-// clear out the structure and set the size field 
-DDRAW_INIT_STRUCT(ddbltfx);
+    // clear out the structure and set the size field 
+    DDRAW_INIT_STRUCT(ddbltfx);
 
-// set the dwfillcolor field to the desired color
-ddbltfx.dwFillColor = color; 
+    // set the dwfillcolor field to the desired color
+    ddbltfx.dwFillColor = color; 
 
-// fill in the destination rectangle data (your data)
-fill_area.top    = y1;
-fill_area.left   = x1;
-fill_area.bottom = y2;
-fill_area.right  = x2;
+    // fill in the destination rectangle data (your data)
+    fill_area.top    = y1;
+    fill_area.left   = x1;
+    fill_area.bottom = y2;
+    fill_area.right  = x2;
 
-// ready to blt to surface, in this case blt to primary
-lpdds->Blt(&fill_area, // ptr to dest rectangle
-           NULL,       // ptr to source surface, NA            
-           NULL,       // ptr to source rectangle, NA
-           DDBLT_COLORFILL | DDBLT_WAIT,   // fill and wait                   
-           &ddbltfx);  // ptr to DDBLTFX structure
+    // ready to blt to surface, in this case blt to primary
+    lpdds->Blt(&fill_area, // ptr to dest rectangle
+               NULL,       // ptr to source surface, NA            
+               NULL,       // ptr to source rectangle, NA
+               DDBLT_COLORFILL | DDBLT_WAIT,   // fill and wait                   
+               &ddbltfx);  // ptr to DDBLTFX structure
 
-// return success
-return(1);
+    // return success
+    return(1);
 
 } // end Draw_Rectangle
 
@@ -2242,7 +2270,7 @@ return(1);
 
 ///////////////////////////////////////////////////////////
    
-int Load_Palette_From_File(char *filename, LPPALETTEENTRY palette)
+int Load_Palette_From_File(const char *filename, LPPALETTEENTRY palette)
 {
 // this function loads a palette from disk into a palette
 // structure, but does not set the pallette
@@ -2505,7 +2533,7 @@ return(1);
 
 ///////////////////////////////////////////////////////////
 
-int Draw_Text_GDI(char *text, int x,int y,COLORREF color, LPDIRECTDRAWSURFACE7 lpdds)
+int Draw_Text_GDI(const char *text, int x,int y,COLORREF color, LPDIRECTDRAWSURFACE7 lpdds)
 {
 // this function draws the sent text on the sent surface 
 // using color index as the color in the palette
@@ -2534,7 +2562,7 @@ return(1);
 
 ///////////////////////////////////////////////////////////
 
-int Draw_Text_GDI(char *text, int x,int y,int color, LPDIRECTDRAWSURFACE7 lpdds)
+int Draw_Text_GDI(const char *text, int x,int y,int color, LPDIRECTDRAWSURFACE7 lpdds)
 {
 // this function draws the sent text on the sent surface 
 // using color index as the color in the palette
@@ -2563,7 +2591,7 @@ return(1);
 
 ///////////////////////////////////////////////////////////
 
-int Open_Error_File(char *filename, FILE *fp_override)
+int Open_Error_File(const char *filename, FILE *fp_override)
 {
 // this function creates the output error file
 
@@ -2635,31 +2663,31 @@ else
 
 ///////////////////////////////////////////////////////////
 
-int Write_Error(char *string, ...)
+int Write_Error(const char *string, ...)
 {
-// this function prints out the error string to the error file
+    // this function prints out the error string to the error file
 
-char buffer[1024]; // working buffer
+    char buffer[1024]; // working buffer
 
-va_list arglist; // variable argument list
+    va_list arglist; // variable argument list
 
-// make sure both the error file and string are valid
-if (!string || !fp_error)
-   return(0);
+    // make sure both the error file and string are valid
+    if (!string || !fp_error)
+       return(0);
 
-// print out the string using the variable number of arguments on stack
-va_start(arglist,string);
-vsprintf(buffer,string,arglist);
-va_end(arglist);
+    // print out the string using the variable number of arguments on stack
+    va_start(arglist,string);
+    vsprintf(buffer,string,arglist);
+    va_end(arglist);
 
-// write string to file
-fprintf(fp_error,buffer);
+    // write string to file
+    fprintf(fp_error,buffer);
 
-// flush buffer incase the system bails
-fflush(fp_error);
+    // flush buffer incase the system bails
+    fflush(fp_error);
 
-// return success
-return(1);
+    // return success
+    return(1);
 } // end Write_Error
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -4840,20 +4868,20 @@ else
 
 ////////////////////////////////////////////////////////////////////////////////
 #if 0
-inline void Draw_QuadFP_2D(int x0,int y0,
-                    int x1,int y1,
-                    int x2,int y2,
-                    int x3, int y3,
-                    int color,
-                    UCHAR *dest_buffer, int mempitch)
-{
-// this function draws a 2D quadrilateral
+    inline void Draw_QuadFP_2D(int x0,int y0,
+                        int x1,int y1,
+                        int x2,int y2,
+                        int x3, int y3,
+                        int color,
+                        UCHAR *dest_buffer, int mempitch)
+    {
+        // this function draws a 2D quadrilateral
 
-// simply call the triangle function 2x, let it do all the work
-Draw_TriangleFP_2D(x0,y0,x1,y1,x3,y3,color,dest_buffer,mempitch);
-Draw_TriangleFP_2D(x1,y1,x2,y2,x3,y3,color,dest_buffer,mempitch);
+        // simply call the triangle function 2x, let it do all the work
+        Draw_TriangleFP_2D(x0,y0,x1,y1,x3,y3,color,dest_buffer,mempitch);
+        Draw_TriangleFP_2D(x1,y1,x2,y2,x3,y3,color,dest_buffer,mempitch);
 
-} // end Draw_QuadFP_2D
+    } // end Draw_QuadFP_2D
 #endif
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -6160,8 +6188,8 @@ if (poly->state)
        // draw line from last vertex to 0th
        Draw_Clip_Line16(poly->vlist[0].x+poly->x0, 
                         poly->vlist[0].y+poly->y0,
-                        poly->vlist[index].x+poly->x0, 
-                        poly->vlist[index].y+poly->y0,
+                        poly->vlist[poly->num_verts - 1].x+poly->x0, 
+                        poly->vlist[poly->num_verts - 1].y+poly->y0,
                         poly->color,
                         vbuffer, lpitch);
 
@@ -6199,8 +6227,8 @@ if (poly->state)
        // draw line from last vertex to 0th
        Draw_Clip_Line(poly->vlist[0].x+poly->x0, 
                       poly->vlist[0].y+poly->y0,
-                      poly->vlist[index].x+poly->x0, 
-                      poly->vlist[index].y+poly->y0,
+                      poly->vlist[poly->num_verts - 1].x+poly->x0, 
+                      poly->vlist[poly->num_verts - 1].y+poly->y0,
                       poly->color,
                       vbuffer, lpitch);
 
@@ -6427,7 +6455,7 @@ int Mat_Mul_1X2_3X2(MATRIX1X2_PTR ma,
              } // end for index
 
         // add in last element * 1 
-        sum+= mb->M[index][col];
+        sum+= mb->M[2][col];
 
         // insert resulting col element
         mprod->M[col] = sum;
@@ -6440,19 +6468,19 @@ return(1);
 
 //////////////////////////////////////////////////////////////
 #if 0
-inline int Mat_Init_3X2(MATRIX3X2_PTR ma, 
-                        float m00, float m01,
-                        float m10, float m11,
-                        float m20, float m21)
-{
-// this function fills a 3x2 matrix with the sent data in row major form
-ma->M[0][0] = m00; ma->M[0][1] = m01; 
-ma->M[1][0] = m10; ma->M[1][1] = m11; 
-ma->M[2][0] = m20; ma->M[2][1] = m21; 
+    inline int Mat_Init_3X2(MATRIX3X2_PTR ma, 
+                            float m00, float m01,
+                            float m10, float m11,
+                            float m20, float m21)
+    {
+        // this function fills a 3x2 matrix with the sent data in row major form
+        ma->M[0][0] = m00; ma->M[0][1] = m01; 
+        ma->M[1][0] = m10; ma->M[1][1] = m11; 
+        ma->M[2][0] = m20; ma->M[2][1] = m21; 
 
-// return success
-return(1);
+        // return success
+        return(1);
 
-} // end Mat_Init_3X2
+    } // end Mat_Init_3X2
 #endif
 /////////////////////////////////////////////////////////////////

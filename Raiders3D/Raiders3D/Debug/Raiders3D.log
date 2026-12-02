@@ -1,0 +1,129 @@
+﻿  t3dlib1.cpp
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(209,27): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(210,27): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(363,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(364,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(365,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(366,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(403,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(404,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(405,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(406,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(444,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(445,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(446,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(447,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(484,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(485,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(486,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(487,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(762,28): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(765,17): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(769,28): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(772,17): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(836,10): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(837,10): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(893,11): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(894,11): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(950,9): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(951,9): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(953,9): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(954,9): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1717,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1722,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1728,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1734,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1742,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1749,19): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1758,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1765,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1774,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1780,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1789,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1795,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1838,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1845,19): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1854,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1861,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1870,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1876,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1885,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(1891,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(2288,20): warning C4477: 'fscanf' : format string '%d' requires an argument of type 'int *', but variadic argument 1 has type 'BYTE *'
+      D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(2288,20):
+      consider using '%hhd' in the format string
+  
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(2288,20): warning C4477: 'fscanf' : format string '%d' requires an argument of type 'int *', but variadic argument 2 has type 'BYTE *'
+      D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(2288,20):
+      consider using '%hhd' in the format string
+  
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(2288,20): warning C4477: 'fscanf' : format string '%d' requires an argument of type 'int *', but variadic argument 3 has type 'BYTE *'
+      D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(2288,20):
+      consider using '%hhd' in the format string
+  
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(2288,20): warning C4477: 'fscanf' : format string '%d' requires an argument of type 'int *', but variadic argument 4 has type 'BYTE *'
+      D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(2288,20):
+      consider using '%hhd' in the format string
+  
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(3534,14): warning C4101: 'work_color': unreferenced local variable
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(4107,29): warning C4018: '<': signed/unsigned mismatch
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(4157,12): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(4273,12): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(4396,12): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(4520,12): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5157,14): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5158,14): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5159,14): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5244,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5253,27): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5261,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5262,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5263,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5264,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5270,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5271,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5277,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5278,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5614,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5615,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5627,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5628,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5671,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5680,27): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5688,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5689,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5690,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5691,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5697,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5698,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5704,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(5705,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6041,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6042,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6054,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6055,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6181,48): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6180,48): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6179,46): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6178,46): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6192,59): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6191,59): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6190,41): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6189,41): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6220,46): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6219,46): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6218,44): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6217,44): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6231,57): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6230,57): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6229,39): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6228,39): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6265,32): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6265,28): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6268,21): warning C4838: conversion from 'int' to 'float' requires a narrowing conversion
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6268,21): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6268,31): warning C4838: conversion from 'int' to 'float' requires a narrowing conversion
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6268,31): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6275,18): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D\t3dlib1.cpp(6276,18): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+  Raiders3D.vcxproj -> D:\Coding\3D\lamot\Raiders3D\bin\Win32\Debug\Raiders3D.exe

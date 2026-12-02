@@ -9,7 +9,7 @@
 #include <windowsx.h> 
 #include <mmsystem.h>
 #include <objbase.h>
-#include <iostream.h> // include important C/C++ stuff
+#include <iostream> // include important C/C++ stuff
 #include <conio.h>
 #include <stdlib.h>
 #include <malloc.h>
@@ -236,17 +236,14 @@ if (lpdi->CreateDevice(GUID_SysKeyboard, &lpdikey, NULL)!=DI_OK)
 
 // set cooperation level
 if (lpdikey->SetCooperativeLevel(main_window_handle, 
-                 DISCL_NONEXCLUSIVE | DISCL_BACKGROUND)!=DI_OK)
+                 DISCL_NONEXCLUSIVE | DISCL_FOREGROUND | DISCL_NOWINKEY)!=DI_OK)
     return(0);
 
 // set data format
 if (lpdikey->SetDataFormat(&c_dfDIKeyboard)!=DI_OK)
    return(0);
 
-// acquire the keyboard
-if (lpdikey->Acquire()!=DI_OK)
-   return(0);
-
+// The foreground window acquires the keyboard on its first read.
 // return success
 return(1);
 
@@ -314,26 +311,17 @@ return(1);
 
 int DInput_Read_Keyboard(void)
 {
-// this function reads the state of the keyboard
+    memset(keyboard_state, 0, sizeof(keyboard_state));
+    if (!lpdikey || GetForegroundWindow() != main_window_handle)
+        return 0;
 
-if (lpdikey)
-    {
-    if (lpdikey->GetDeviceState(256, (LPVOID)keyboard_state)!=DI_OK)
-       return(0);
-    }
-else
-    {
-    // keyboard isn't plugged in, zero out state
-    memset(keyboard_state,0,sizeof(keyboard_state));
+    HRESULT result = lpdikey->GetDeviceState(sizeof(keyboard_state), keyboard_state);
+    if ((result == DIERR_INPUTLOST || result == DIERR_NOTACQUIRED) &&
+        SUCCEEDED(lpdikey->Acquire()))
+        result = lpdikey->GetDeviceState(sizeof(keyboard_state), keyboard_state);
 
-    // return error
-    return(0);
-    } // end else
-
-// return sucess
-return(1);
-
-} // end DInput_Read_Keyboard
+    return SUCCEEDED(result);
+}
 
 ///////////////////////////////////////////////////////////
 

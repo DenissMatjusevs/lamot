@@ -360,6 +360,8 @@ int Color_Scan16(int x1, int y1, int x2, int y2,
 
 // graphics functions
 int Draw_Clip_Line(int x0,int y0, int x1, int y1, int color,UCHAR *dest_buffer, int lpitch);
+DWORD DDraw_RGB32(BYTE red, BYTE green, BYTE blue);
+int Draw_Clip_Line32(int x0, int y0, int x1, int y1, DWORD color, UCHAR* buffer, int pitch);
 int Draw_Clip_Line16(int x0,int y0, int x1, int y1, int color,UCHAR *dest_buffer, int lpitch);
 int Clip_Line(int &x1,int &y1,int &x2, int &y2);
 int Draw_Line(int xo, int yo, int x1,int y1, int color,UCHAR *vb_start,int lpitch);
@@ -378,7 +380,7 @@ int Draw_Pixel16(int x, int y,int color,UCHAR *video_buffer, int lpitch);
 // palette functions
 int Set_Palette_Entry(int color_index, LPPALETTEENTRY color);
 int Get_Palette_Entry(int color_index, LPPALETTEENTRY color);
-int Load_Palette_From_File(char *filename, LPPALETTEENTRY palette);
+int Load_Palette_From_File(const char *filename, LPPALETTEENTRY palette);
 int Save_Palette_To_File(char *filename, LPPALETTEENTRY palette);
 int Save_Palette(LPPALETTEENTRY sav_palette);
 int Set_Palette(LPPALETTEENTRY set_palette);
@@ -405,13 +407,13 @@ int Load_Bitmap_File(BITMAP_FILE_PTR bitmap, char *filename);
 int Unload_Bitmap_File(BITMAP_FILE_PTR bitmap);
 
 // gdi functions
-int Draw_Text_GDI(char *text, int x,int y,COLORREF color, LPDIRECTDRAWSURFACE7 lpdds);
-int Draw_Text_GDI(char *text, int x,int y,int color, LPDIRECTDRAWSURFACE7 lpdds);
+int Draw_Text_GDI(const char *text, int x,int y,COLORREF color, LPDIRECTDRAWSURFACE7 lpdds);
+int Draw_Text_GDI(const char *text, int x,int y,int color, LPDIRECTDRAWSURFACE7 lpdds);
 
 // error functions
-int Open_Error_File(char *filename, FILE *fp_override=NULL);
+int Open_Error_File(const char *filename, FILE *fp_override=NULL);
 int Close_Error_File(void);
-int Write_Error(char *string, ...);
+int Write_Error(const char *string, ...);
 
 // 2d 8-bit, 16-bit triangle rendering
 void Draw_Top_Tri(int x1,int y1,int x2,int y2, int x3,int y3,int color,UCHAR *dest_buffer, int mempitch);
@@ -602,8 +604,6 @@ extern int screen_width,                            // width of screen
 
 extern int dd_pixel_format;                         // default pixel format
 
-extern int window_client_x0;   // used to track the starting (x,y) client area for
-extern int window_client_y0;   // for windowed mode directdraw operations
 
 // storage for our lookup tables
 extern float cos_look[361]; // 1 extra so we can store 0-360 inclusive

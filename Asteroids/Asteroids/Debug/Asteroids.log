@@ -1,0 +1,131 @@
+﻿  field_dl.cpp
+  t3dlib1.cpp
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(209,23): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(210,23): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(363,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(364,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(365,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(366,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(403,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(404,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(405,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(406,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(444,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(445,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(446,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(447,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(484,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(485,23): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(486,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(487,26): warning C4244: '=': conversion from 'float' to 'LONG', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(762,28): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(765,17): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(769,28): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(772,17): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(836,10): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(837,10): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(893,11): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(894,11): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(950,9): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(951,9): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(953,9): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(954,9): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1718,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1723,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1729,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1735,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1743,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1750,19): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1759,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1766,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1775,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1781,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1790,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1796,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1839,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1846,19): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1855,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1862,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1871,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1877,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1886,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(1892,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(2291,20): warning C4477: 'fscanf' : format string '%d' requires an argument of type 'int *', but variadic argument 1 has type 'BYTE *'
+      D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(2291,20):
+      consider using '%hhd' in the format string
+  
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(2291,20): warning C4477: 'fscanf' : format string '%d' requires an argument of type 'int *', but variadic argument 2 has type 'BYTE *'
+      D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(2291,20):
+      consider using '%hhd' in the format string
+  
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(2291,20): warning C4477: 'fscanf' : format string '%d' requires an argument of type 'int *', but variadic argument 3 has type 'BYTE *'
+      D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(2291,20):
+      consider using '%hhd' in the format string
+  
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(2291,20): warning C4477: 'fscanf' : format string '%d' requires an argument of type 'int *', but variadic argument 4 has type 'BYTE *'
+      D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(2291,20):
+      consider using '%hhd' in the format string
+  
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(3537,14): warning C4101: 'work_color': unreferenced local variable
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(4110,29): warning C4018: '<': signed/unsigned mismatch
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(4160,12): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(4276,12): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(4399,12): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(4523,12): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5160,14): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5161,14): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5162,14): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5247,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5256,27): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5264,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5265,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5266,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5267,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5273,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5274,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5280,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5281,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5617,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5618,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5630,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5631,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5674,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5683,27): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5691,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5692,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5693,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5694,12): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5700,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5701,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5707,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(5708,10): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6044,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6045,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6057,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6058,33): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6184,48): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6183,48): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6182,46): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6181,46): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6195,59): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6194,59): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6193,41): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6192,41): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6223,46): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6222,46): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6221,44): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6220,44): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6234,57): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6233,57): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6232,39): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6231,39): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6268,32): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6268,28): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6271,21): warning C4838: conversion from 'int' to 'float' requires a narrowing conversion
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6271,21): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6271,31): warning C4838: conversion from 'int' to 'float' requires a narrowing conversion
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6271,31): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6278,18): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Asteroids\t3dlib1.cpp(6279,18): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+  Generating Code...
+  Asteroids.vcxproj -> D:\Coding\3D\lamot\Asteroids\Debug\Asteroids.exe

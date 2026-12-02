@@ -1,15 +1,7 @@
 // Raiders3D - RAIDERS3D.CPP -- our first 3D game
 
-// READ THIS!
-// To compile make sure to include DDRAW.LIB, DSOUND.LIB,
-// DINPUT.LIB, WINMM.LIB in the project link list, and of course 
-// the C++ source modules T3DLIB1.CPP,T3DLIB2.CPP, and T3DLIB3.CPP
-// in the project!!! And the T3DLIB1.H,T3DLIB2.H, and T3DLIB3.H
-// header files in the working directory, so the compiler
-// can find them
-
-// to run the game make sure that your desktop is in 16bit
-// color mode with a resolution of 640x480 or higher
+// Build Raiders3D.sln with Visual Studio 2022 (Debug | x86).
+// MSBuild links the Windows SDK libraries and copies the audio files.
 
 // INCLUDES ///////////////////////////////////////////////
 
@@ -22,7 +14,7 @@
 #include <windows.h>   // include important windows stuff
 #include <windowsx.h> 
 #include <mmsystem.h>
-#include <iostream.h> // include important C/C++ stuff
+#include <iostream> // include important C/C++ stuff
 #include <conio.h>
 #include <stdlib.h>
 #include <malloc.h>
@@ -36,10 +28,6 @@
 
 #include <ddraw.h>  // directX includes
 #include <dsound.h>
-#include <dmksctrl.h>
-#include <dmusici.h>
-#include <dmusicc.h>
-#include <dmusicf.h>
 #include <dinput.h>
 #include "T3DLIB1.h" // game library includes
 #include "T3DLIB2.h"
@@ -53,19 +41,21 @@
 #define WINDOW_WIDTH      640   // size of window
 #define WINDOW_HEIGHT     480
 
-#define WINDOW_BPP        16   // bitdepth of window (8,16,24 etc.)
+#define WINDOW_BPP        32   // four bytes per framebuffer pixel
                                 // note: if windowed and not
                                 // fullscreen then bitdepth must
                                 // be same as system bitdepth
                                 // also if 8-bit the a pallete
                                 // is created and attached
 
-#define WINDOWED_APP      1     // 0 not windowed, 1 windowed
+#ifndef WINDOWED_APP
+#define WINDOWED_APP      0     // 0 for borderless fullscreen, 1 for windowed
+#endif
 
 ////////////////////////////////////////////////////////////
 
-#define NUM_STARS    512  // number of stars in sim
-#define NUM_TIES     32   // number of tie fighters in sim
+#define NUM_STARS    100  // number of stars in sim
+#define NUM_TIES     10   // number of tie fighters in sim
 
 // 3D engine constants
 #define NEAR_Z          10   // the near clipping plane
@@ -94,14 +84,14 @@
 // this a 3D point
 typedef struct POINT3D_TYP
         {
-        USHORT color;     // color of point 16-bit
+        DWORD color;     // packed surface color
         float x,y,z;      // coordinates of point in 3D
         } POINT3D, *POINT3D_PTR;
 
 // this is a 3D line, nothing more than two indices into a vertex list
 typedef struct LINE3D_TYP
         {
-        USHORT color;  // color of line 16-bit
+        DWORD color;  // packed surface color
         int v1,v2;     // indices to endpoints of line in vertex list
        
         } LINE3D, *LINE3D_PTR;
@@ -125,7 +115,7 @@ typedef struct EXPL_TYP
        {
        int state;       // state of explosion
        int counter;     // counter for explosion 
-       USHORT color;    // color of explosion
+       DWORD color;    // color of explosion
 
        // an explosion is a collection of edges/lines
        // based on the 3D model of the tie that is exploding
@@ -165,7 +155,7 @@ POINT3D stars[NUM_STARS]; // the starfield
 // some colors, note we can't build them until we know the bit
 // depth format 5.5.5 or 5.6.5, so we wait a minute and do it in the
 // Game_Init() function
-USHORT rgb_green,  
+DWORD rgb_green,  
        rgb_white,
        rgb_red,
        rgb_blue;
@@ -190,14 +180,37 @@ int hits   = 0; // tracks number of hits
 int score  = 0; // take a guess :)
 
 // music and sound stuff
-int main_track_id = -1, // main music track id
-    laser_id      = -1, // sound of laser pulse
+int laser_id      = -1, // sound of laser pulse
     explosion_id  = -1, // sound of explosion
     flyby_id      = -1; // sound of tie fighter flying by
 
 int game_state = GAME_RUNNING; // state of game
 
 // FUNCTIONS //////////////////////////////////////////////
+
+// Window messages also cover input that a DirectInput device may not report.
+static bool window_keys[256];
+
+static bool Game_Key_Down(int virtual_key, int scan_code)
+{
+    return window_keys[virtual_key] || (keyboard_state[scan_code] & 0x80) != 0;
+}
+
+// Use the Windows display name rather than the enumeration order.
+static const wchar_t fullscreen_display[] = LR"(\\.\DISPLAY2)";
+
+static BOOL CALLBACK FindFullscreenMonitor(HMONITOR handle, HDC, LPRECT, LPARAM context)
+{
+    MONITORINFOEXW info = {};
+    info.cbSize = sizeof(info);
+    if (GetMonitorInfoW(handle, &info) &&
+        lstrcmpiW(info.szDevice, fullscreen_display) == 0)
+        {
+        *reinterpret_cast<HMONITOR*>(context) = handle;
+        return FALSE;
+        }
+    return TRUE;
+}
 
 LRESULT CALLBACK WindowProc(HWND hwnd, 
 						    UINT msg, 
@@ -211,7 +224,30 @@ HDC			hdc;	   // handle to a device context
 // what is the message 
 switch(msg)
 	{	
-	case WM_CREATE: 
+	case WM_KEYDOWN:
+    case WM_KEYUP:
+        switch (wparam)
+            {
+            case VK_LEFT: case VK_RIGHT: case VK_UP: case VK_DOWN:
+            case VK_SPACE: case VK_ESCAPE: case 'A': case 'S':
+                window_keys[wparam] = (msg == WM_KEYDOWN);
+                return 0;
+            }
+        break;
+
+    case WM_SETCURSOR:
+        if (!WINDOWED_APP && LOWORD(lparam) == HTCLIENT)
+            {
+            SetCursor(nullptr);
+            return TRUE;
+            }
+        break;
+
+    case WM_KILLFOCUS:
+        memset(window_keys, 0, sizeof(window_keys));
+        break;
+
+    case WM_CREATE: 
         {
 		// do initialization stuff here
 		return(0);
@@ -245,18 +281,19 @@ return (DefWindowProc(hwnd, msg, wparam, lparam));
 
 // WINMAIN ////////////////////////////////////////////////
 
-int WINAPI WinMain(	HINSTANCE hinstance,
-					HINSTANCE hprevinstance,
-					LPSTR lpcmdline,
-					int ncmdshow)
+int WINAPI WinMain(
+    _In_ HINSTANCE hinstance,
+    _In_opt_ HINSTANCE hprevinstance,
+    _In_ LPSTR lpcmdline,
+    _In_ int ncmdshow)
 {
 // this is the winmain function
 
 WNDCLASS winclass;	// this will hold the class we create
 HWND	 hwnd;		// generic window handle
-MSG		 msg;		// generic message
-HDC      hdc;       // generic dc
-PAINTSTRUCT ps;     // generic paintstruct
+MSG		 msg = {};		// generic message
+//HDC      hdc;       // generic dc
+//PAINTSTRUCT ps;     // generic paintstruct
 
 // first fill in the window class stucture
 winclass.style			= CS_DBLCLKS | CS_OWNDC | 
@@ -279,7 +316,7 @@ if (!RegisterClass(&winclass))
 // true to select the appropriate window flags
 if (!(hwnd = CreateWindow(WINDOW_CLASS_NAME, // class
 						  WINDOW_TITLE,	 // title
-						  (WINDOWED_APP ? (WS_OVERLAPPED | WS_SYSMENU | WS_CAPTION) : (WS_POPUP | WS_VISIBLE)),
+						  (WINDOWED_APP ? (WS_OVERLAPPED | WS_SYSMENU | WS_CAPTION) : (WS_POPUP)),
 					 	  0,0,	   // x,y
 						  WINDOW_WIDTH,  // width
                           WINDOW_HEIGHT, // height
@@ -299,17 +336,13 @@ if (WINDOWED_APP)
 // now resize the window, so the client area is the actual size requested
 // since there may be borders and controls if this is going to be a windowed app
 // if the app is not windowed then it won't matter
-RECT window_rect = {0,0,WINDOW_WIDTH-1,WINDOW_HEIGHT-1};
+RECT window_rect = {0,0,WINDOW_WIDTH,WINDOW_HEIGHT};
 
 // make the call to adjust window_rect
 AdjustWindowRectEx(&window_rect,
      GetWindowStyle(main_window_handle),
      GetMenu(main_window_handle) != NULL,
      GetWindowExStyle(main_window_handle));
-
-// save the global client offsets, they are needed in DDraw_Flip()
-window_client_x0 = -window_rect.left;
-window_client_y0 = -window_rect.top;
 
 // now resize the window with a call to MoveWindow()
 MoveWindow(main_window_handle,
@@ -320,21 +353,40 @@ MoveWindow(main_window_handle,
            FALSE);
 
 // show the window, so there's no garbage on first render
-ShowWindow(main_window_handle, SW_SHOW);
 } // end if windowed
+else
+{
+    HMONITOR target = nullptr;
+    EnumDisplayMonitors(nullptr, nullptr, FindFullscreenMonitor, reinterpret_cast<LPARAM>(&target));
+    if (!target)
+        target = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+
+    MONITORINFO monitor = {};
+    monitor.cbSize = sizeof(monitor);
+    if (GetMonitorInfo(target, &monitor))
+        SetWindowPos(hwnd, nullptr, monitor.rcMonitor.left, monitor.rcMonitor.top,
+                     monitor.rcMonitor.right - monitor.rcMonitor.left,
+                     monitor.rcMonitor.bottom - monitor.rcMonitor.top,
+                     SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
+ShowWindow(main_window_handle, ncmdshow);
 
 // perform all game console specific initialization
-Game_Init();
+if (!Game_Init())
+    {
+    MessageBox(hwnd, "Could not initialize video or keyboard.", "Raiders3D", MB_OK | MB_ICONERROR);
+    Game_Shutdown();
+    DestroyWindow(hwnd);
+    return 1;
+    }
 
-// disable CTRL-ALT_DEL, ALT_TAB, comment this line out 
-// if it causes your system to crash
-SystemParametersInfo(SPI_SCREENSAVERRUNNING, TRUE, NULL, 0);
 
 
 // enter main event loop
 while(1)
 	{
-	if (PeekMessage(&msg,NULL,0,0,PM_REMOVE))
+	while (PeekMessage(&msg,NULL,0,0,PM_REMOVE))
 		{ 
 		// test if this is a quit
         if (msg.message == WM_QUIT)
@@ -345,19 +397,22 @@ while(1)
 
 		// send the message to the window proc
 		DispatchMessage(&msg);
-		} // end if
-    
+		} // end message loop
+
+    if (msg.message == WM_QUIT)
+        break;
+
     // main game processing goes here
-    Game_Main();
+    if (GetForegroundWindow() == hwnd && !IsIconic(hwnd))
+        Game_Main();
+    else
+        WaitMessage();
 
 	} // end while
 
 // shutdown game and release all resources
 Game_Shutdown();
 
-// enable CTRL-ALT_DEL, ALT_TAB, comment this line out 
-// if it causes your system to crash
-SystemParametersInfo(SPI_SCREENSAVERRUNNING, FALSE, NULL, 0);
 
 // return to Windows like this
 return(msg.wParam);
@@ -366,114 +421,107 @@ return(msg.wParam);
 
 // T3D II GAME PROGRAMMING CONSOLE FUNCTIONS ////////////////
 
-int Game_Init(void *parms)
+int Game_Init(void* parms)
 {
-// this function is where you do all the initialization 
-// for your game
+	// this function is where you do all the initialization 
+	// for your game
 
-int index; // used for looping
+	int index; // used for looping
 
-Open_Error_File("error.txt");
+	Open_Error_File("error.txt");
 
-// start up DirectDraw (replace the parms as you desire)
-DDraw_Init(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_BPP, WINDOWED_APP);
+	// start up DirectDraw (replace the parms as you desire)
+	if (!DDraw_Init(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_BPP, 1))
+		return 0;
 
-// initialize directinput
-DInput_Init();
+	// initialize directinput
+	if (!DInput_Init() || !DInput_Init_Keyboard())
+		return 0;
 
-// acquire the keyboard 
-DInput_Init_Keyboard();
+	// initialize directsound
+	if (DSound_Init())
+	{
+		explosion_id = DSound_Load_WAV("EXP1.wav");
+		laser_id = DSound_Load_WAV("BEEP0.WAV");
+	}
 
-// initialize directsound
-DSound_Init();
+	// Start MIDI background music
+	if (!MIDI_Play("midifile2.mid"))
+		Write_Error("\nCould not start MIDI music.");
 
-// load in sound fx
-explosion_id = DSound_Load_WAV("exp1.wav");
-laser_id     = DSound_Load_WAV("shocker.wav");
+	// add calls to acquire other directinput devices here...
 
-// initialize directmusic
-DMusic_Init();
 
-// load and start main music track
-main_track_id = DMusic_Load_MIDI("midifile2.mid");
-DMusic_Play(main_track_id);
+	// seed random number generator
+	srand(Start_Clock());
 
-// add calls to acquire other directinput devices here...
+	// all your initialization code goes here...
 
-// hide the mouse
-if (!WINDOWED_APP)
-   ShowCursor(FALSE);
+	// create system colors
+	rgb_green = DDraw_RGB32(0, 255, 0);
+	rgb_white = DDraw_RGB32(255, 255, 255);
+	rgb_blue = DDraw_RGB32(0, 0, 255);
+	rgb_red = DDraw_RGB32(255, 0, 0);
 
-// seed random number generator
-srand(Start_Clock());
+	// create the starfield
+	for (index = 0; index < NUM_STARS; index++)
+	{
+		// randomly position stars in an elongated cylinder stretching from
+		// the viewpoint 0,0,-d to the yon clipping plane 0,0,far_z
+		stars[index].x = static_cast<float>(-WINDOW_WIDTH / 2 + rand() % WINDOW_WIDTH);
+		stars[index].y = static_cast<float>(-WINDOW_HEIGHT / 2 + rand() % WINDOW_HEIGHT);
+		stars[index].z = static_cast<float>(NEAR_Z + rand() % (FAR_Z - NEAR_Z));
 
-// all your initialization code goes here...
-
-// create system colors
-rgb_green = RGB16Bit(0,255,0);
-rgb_white = RGB16Bit(255,255,255);
-rgb_blue  = RGB16Bit(0,0,255);
-rgb_red   = RGB16Bit(255,0,0);
-
-// create the starfield
-for (index=0; index < NUM_STARS; index++)
-    {
-    // randomly position stars in an elongated cylinder stretching from
-    // the viewpoint 0,0,-d to the yon clipping plane 0,0,far_z
-    stars[index].x = -WINDOW_WIDTH/2  + rand()%WINDOW_WIDTH;
-    stars[index].y = -WINDOW_HEIGHT/2 + rand()%WINDOW_HEIGHT;
-    stars[index].z = NEAR_Z + rand()%(FAR_Z - NEAR_Z);
-
-    // set color of stars
-    stars[index].color = rgb_white;
-    } // end for index
+		// set color of stars
+		stars[index].color = rgb_white;
+	} // end for index
 
 // create the tie fighter model
 
 // the vertex list for the tie fighter
-POINT3D temp_tie_vlist[NUM_TIE_VERTS] = 
-// color, x,y,z
-{ {rgb_white,-40,40,0},    // p0
-  {rgb_white,-40,0,0},    // p1
-  {rgb_white,-40,-40,0},   // p2
-  {rgb_white,-10,0,0},    // p3
-  {rgb_white,0,20,0},     // p4
-  {rgb_white,10,0,0},     // p5
-  {rgb_white,0,-20,0},    // p6
-  {rgb_white,40,40,0},     // p7
-  {rgb_white,40,0,0},     // p8
-  {rgb_white,40,-40,0}};   // p9
+	POINT3D temp_tie_vlist[NUM_TIE_VERTS] =
+		// color, x,y,z
+	{ {rgb_white,-40,40,0},    // p0
+	  {rgb_white,-40,0,0},    // p1
+	  {rgb_white,-40,-40,0},   // p2
+	  {rgb_white,-10,0,0},    // p3
+	  {rgb_white,0,20,0},     // p4
+	  {rgb_white,10,0,0},     // p5
+	  {rgb_white,0,-20,0},    // p6
+	  {rgb_white,40,40,0},     // p7
+	  {rgb_white,40,0,0},     // p8
+	  {rgb_white,40,-40,0} };   // p9
 
-// copy the model into the real global arrays
-for (index=0; index<NUM_TIE_VERTS; index++)
-     tie_vlist[index] = temp_tie_vlist[index];
-  
-// the edge list for the tie fighter
-LINE3D temp_tie_shape[NUM_TIE_EDGES] = 
-// color, vertex 1, vertex 2
-{ {rgb_green,0,2      },    // l0
-  {rgb_green,1,3      },    // l1
-  {rgb_green,3,4      },    // l2
-  {rgb_green,4,5      },    // l3
-  {rgb_green,5,6      },    // l4
-  {rgb_green,6,3      },    // l5
-  {rgb_green,5,8      },    // l6
-  {rgb_green,7,9      } };  // l7
+	// copy the model into the real global arrays
+	for (index = 0; index < NUM_TIE_VERTS; index++)
+		tie_vlist[index] = temp_tie_vlist[index];
 
-// copy the model into the real global arrays
-for (index=0; index<NUM_TIE_EDGES; index++)
-     tie_shape[index] = temp_tie_shape[index];
+	// the edge list for the tie fighter
+	LINE3D temp_tie_shape[NUM_TIE_EDGES] =
+		// color, vertex 1, vertex 2
+	{ {rgb_green,0,2      },    // l0
+	  {rgb_green,1,3      },    // l1
+	  {rgb_green,3,4      },    // l2
+	  {rgb_green,4,5      },    // l3
+	  {rgb_green,5,6      },    // l4
+	  {rgb_green,6,3      },    // l5
+	  {rgb_green,5,8      },    // l6
+	  {rgb_green,7,9      } };  // l7
 
-// initialize the position of each tie fighter and it's velocity
-for (index=0; index<NUM_TIES; index++)
-    {
-    // initialize this tie fighter
-    Init_Tie(index);
+	// copy the model into the real global arrays
+	for (index = 0; index < NUM_TIE_EDGES; index++)
+		tie_shape[index] = temp_tie_shape[index];
 
-    } // end for index
+	// initialize the position of each tie fighter and it's velocity
+	for (index = 0; index < NUM_TIES; index++)
+	{
+		// initialize this tie fighter
+		Init_Tie(index);
+
+	} // end for index
 
 // return success
-return(1);
+	return(1);
 
 } // end Game_Init
 
@@ -493,8 +541,7 @@ DSound_Stop_All_Sounds();
 DSound_Shutdown();
 
 // directmusic
-DMusic_Delete_All_MIDI();
-DMusic_Shutdown();
+MIDI_Close();
 
 // shut down directinput
 DInput_Shutdown();
@@ -542,7 +589,7 @@ for (int index=0; index < NUM_EXPLOSIONS; index++)
            // compute trajectory vector for edges
            explosions[index].vel[edge].x = ties[tie].xv - 8+rand()%16;
            explosions[index].vel[edge].y = ties[tie].yv - 8+rand()%16;
-           explosions[index].vel[edge].z = -3+rand()%4;
+           explosions[index].vel[edge].z = static_cast<float>(-3 + rand() % 4);
 
            } // end for edge
      
@@ -618,13 +665,13 @@ for (int index=0; index<NUM_EXPLOSIONS; index++)
     p2_per.y = VIEW_DISTANCE*explosions[index].p2[edge].y/explosions[index].p2[edge].z;
 
     // step 2: compute screen coords
-    int p1_screen_x = WINDOW_WIDTH/2  + p1_per.x;
-    int p1_screen_y = WINDOW_HEIGHT/2 - p1_per.y;
-    int p2_screen_x = WINDOW_WIDTH/2  + p2_per.x;
-    int p2_screen_y = WINDOW_HEIGHT/2 - p2_per.y;
+    int p1_screen_x = static_cast<int>(WINDOW_WIDTH / 2 + p1_per.x);
+    int p1_screen_y = static_cast<int>(WINDOW_HEIGHT / 2 - p1_per.y);
+    int p2_screen_x = static_cast<int>(WINDOW_WIDTH / 2 + p2_per.x);
+    int p2_screen_y = static_cast<int>(WINDOW_HEIGHT / 2 - p2_per.y);
 
     // step 3: draw the edge
-    Draw_Clip_Line16(p1_screen_x, p1_screen_y, p2_screen_x, p2_screen_y,
+    Draw_Clip_Line32(p1_screen_x, p1_screen_y, p2_screen_x, p2_screen_y,
                      explosions[index].color,back_buffer, back_lpitch);    
 
     } // end for edge
@@ -672,8 +719,8 @@ for (index=0; index<NUM_STARS; index++)
     float y_per = VIEW_DISTANCE*stars[index].y/stars[index].z;
     
     // step 2: compute screen coords
-    int x_screen = WINDOW_WIDTH/2  + x_per;
-    int y_screen = WINDOW_HEIGHT/2 - y_per;
+    int x_screen = static_cast<int>(WINDOW_WIDTH / 2 + x_per);
+    int y_screen = static_cast<int>(WINDOW_HEIGHT / 2 - y_per);
 
     // clip to screen coords
     if (x_screen>=WINDOW_WIDTH || x_screen < 0 || 
@@ -685,7 +732,7 @@ for (index=0; index<NUM_STARS; index++)
     else
        {
        // else render to buffer
-       ((USHORT *)back_buffer)[x_screen + y_screen*(back_lpitch >> 1)] 
+       reinterpret_cast<DWORD*>(back_buffer + y_screen * back_lpitch)[x_screen] 
                               = stars[index].color;
        } // end else
 
@@ -701,14 +748,14 @@ void Init_Tie(int index)
 // of the universe and sends it our way!
 
 // position each tie in the viewing volume
-ties[index].x = -WINDOW_WIDTH  + rand()%(2*WINDOW_WIDTH);
-ties[index].y = -WINDOW_HEIGHT + rand()%(2*WINDOW_HEIGHT);
-ties[index].z =  4*FAR_Z;
+ties[index].x = static_cast<float>(-WINDOW_WIDTH + rand() % (2 * WINDOW_WIDTH));
+ties[index].y = static_cast<float>(-WINDOW_HEIGHT + rand() % (2 * WINDOW_HEIGHT));
+ties[index].z =  4 * FAR_Z;
 
 // initialize velocity of tie fighter
-ties[index].xv = -4+rand()%8;
-ties[index].yv = -4+rand()%8;
-ties[index].zv = -4-rand()%64;
+ties[index].xv = static_cast<float>(-4 + rand() % 8);
+ties[index].yv = static_cast<float>(-4 + rand() % 8);
+ties[index].zv = static_cast<float>(-4 - rand() % 64);
 
 // turn the tie fighter on
 ties[index].state = 1;
@@ -778,7 +825,8 @@ for (index=0; index < NUM_TIES; index++)
     // based on z-distance shade tie fighter
     // normalize the distance from 0 to max_z then
     // scale it to 255, so the closer the brighter
-    USHORT rgb_tie_color = RGB16Bit(0,(255-255*(ties[index].z/(4*FAR_Z))),0);
+    const float brightness = 255.0f * (1.0f - ties[index].z / (4.0f * FAR_Z));
+    DWORD rgb_tie_color = DDraw_RGB32(0, static_cast<BYTE>(brightness), 0);
 
     // each tie fighter is made of a number of edges
     for (int edge=0; edge < NUM_TIE_EDGES; edge++)
@@ -802,13 +850,13 @@ for (index=0; index < NUM_TIES; index++)
                (tie_vlist[tie_shape[edge].v2].z+ties[index].z);
 
     // step 2: compute screen coords
-    int p1_screen_x = WINDOW_WIDTH/2  + p1_per.x;
-    int p1_screen_y = WINDOW_HEIGHT/2 - p1_per.y;
-    int p2_screen_x = WINDOW_WIDTH/2  + p2_per.x;
-    int p2_screen_y = WINDOW_HEIGHT/2 - p2_per.y;
+    int p1_screen_x = static_cast<int>(WINDOW_WIDTH / 2 + p1_per.x);
+    int p1_screen_y = static_cast<int>(WINDOW_HEIGHT / 2 - p1_per.y);
+    int p2_screen_x = static_cast<int>(WINDOW_WIDTH / 2 + p2_per.x);
+    int p2_screen_y = static_cast<int>(WINDOW_HEIGHT / 2 - p2_per.y);
 
     // step 3: draw the edge
-    Draw_Clip_Line16(p1_screen_x, p1_screen_y, p2_screen_x, p2_screen_y,
+    Draw_Clip_Line32(p1_screen_x, p1_screen_y, p2_screen_x, p2_screen_y,
                      rgb_tie_color,back_buffer, back_lpitch);
 
     // update bounding box with next edge
@@ -837,10 +885,11 @@ for (index=0; index < NUM_TIES; index++)
          Start_Explosion(index);
 
          // start sound
-         DSound_Play(explosion_id );
+         if (explosion_id >= 0)
+             DSound_Play(explosion_id);
 
          // increase score
-         score+=ties[index].z;
+         score = static_cast<int>(score + ties[index].z);
 
          // add one more hit
          hits++;
@@ -864,7 +913,7 @@ int Game_Main(void *parms)
 // continuously in real-time this is like main() in C
 // all the calls for your game go here!
 
-int        index;       // looping var
+//int index;       // looping var
 
 // start the timing clock
 Start_Clock();
@@ -880,7 +929,7 @@ DInput_Read_Keyboard();
 if (game_state==GAME_RUNNING)
 {
 // move players crosshair
-if (keyboard_state[DIK_RIGHT])
+if (Game_Key_Down(VK_RIGHT, DIK_RIGHT))
    {
    // move cross hair to right
    cross_x+=CROSS_VEL;
@@ -890,7 +939,7 @@ if (keyboard_state[DIK_RIGHT])
       cross_x = -WINDOW_WIDTH/2;   
 
    } // end if
-if (keyboard_state[DIK_LEFT])
+if (Game_Key_Down(VK_LEFT, DIK_LEFT))
    {
    // move cross hair to left
    cross_x-=CROSS_VEL;
@@ -899,7 +948,7 @@ if (keyboard_state[DIK_LEFT])
    if (cross_x < -WINDOW_WIDTH/2)
       cross_x = WINDOW_WIDTH/2;   
    } // end if
-if (keyboard_state[DIK_DOWN])
+if (Game_Key_Down(VK_DOWN, DIK_DOWN))
    {
    // move cross hair up
    cross_y-=CROSS_VEL;
@@ -908,7 +957,7 @@ if (keyboard_state[DIK_DOWN])
    if (cross_y < -WINDOW_HEIGHT/2)
       cross_y = WINDOW_HEIGHT/2;   
    } // end if
-if (keyboard_state[DIK_UP])
+if (Game_Key_Down(VK_UP, DIK_UP))
    {
    // move cross hair up
    cross_y+=CROSS_VEL;
@@ -919,14 +968,14 @@ if (keyboard_state[DIK_UP])
    } // end if
 
 // speed of ship controls
-if (keyboard_state[DIK_A])
+if (Game_Key_Down('A', DIK_A))
    player_z_vel++;
 else
-if (keyboard_state[DIK_S])
+if (Game_Key_Down('S', DIK_S))
    player_z_vel--;
 
 // test if player is firing laser cannon
-if (keyboard_state[DIK_SPACE] && cannon_state==0)
+if (Game_Key_Down(VK_SPACE, DIK_SPACE) && cannon_state==0)
    {
    // fire the cannon
    cannon_state = 1;
@@ -937,7 +986,8 @@ if (keyboard_state[DIK_SPACE] && cannon_state==0)
    target_y_screen = cross_y_screen;
 
    // make sound
-   DSound_Play(laser_id);
+   if (laser_id >= 0)
+       DSound_Play(laser_id);
 
    } // end if   
 
@@ -965,7 +1015,11 @@ Process_Ties();
 Process_Explosions();
 
 // lock the back buffer and obtain pointer and width
-DDraw_Lock_Back_Surface();
+if (!DDraw_Lock_Back_Surface())
+    {
+    Wait_Clock(30);
+    return 0;
+    }
 
 // draw the starfield
 Draw_Starfield();
@@ -980,23 +1034,23 @@ Draw_Explosions();
 
 // first compute screen coords of crosshair
 // note inversion of y-axis
-cross_x_screen = WINDOW_WIDTH/2  + cross_x;
-cross_y_screen = WINDOW_HEIGHT/2 - cross_y;
+cross_x_screen = static_cast<int>(WINDOW_WIDTH / 2 + cross_x);
+cross_y_screen = static_cast<int>(WINDOW_HEIGHT / 2 - cross_y);
 
 // draw the crosshair in screen coords
-Draw_Clip_Line16(cross_x_screen-16,cross_y_screen,
+Draw_Clip_Line32(cross_x_screen-16,cross_y_screen,
                  cross_x_screen+16,cross_y_screen,
                  rgb_red,back_buffer,back_lpitch);
 
-Draw_Clip_Line16(cross_x_screen,cross_y_screen-16,
+Draw_Clip_Line32(cross_x_screen,cross_y_screen-16,
                  cross_x_screen,cross_y_screen+16,
                  rgb_red,back_buffer,back_lpitch);
 
-Draw_Clip_Line16(cross_x_screen-16,cross_y_screen-4,
+Draw_Clip_Line32(cross_x_screen-16,cross_y_screen-4,
                  cross_x_screen-16,cross_y_screen+4,
                  rgb_red,back_buffer,back_lpitch);
 
-Draw_Clip_Line16(cross_x_screen+16,cross_y_screen-4,
+Draw_Clip_Line32(cross_x_screen+16,cross_y_screen-4,
                  cross_x_screen+16,cross_y_screen+4,
                  rgb_red,back_buffer,back_lpitch);
 
@@ -1006,16 +1060,16 @@ if (cannon_state == 1)
    if ((rand()%2 == 1))
       { 
       // right beam
-      Draw_Clip_Line16(WINDOW_WIDTH-1, WINDOW_HEIGHT-1,
+      Draw_Clip_Line32(WINDOW_WIDTH-1, WINDOW_HEIGHT-1,
              -4+rand()%8+target_x_screen,-4+rand()%8+target_y_screen,
-             RGB16Bit(0,0,rand()),back_buffer,back_lpitch);
+             DDraw_RGB32(0,0,rand() % 256),back_buffer,back_lpitch);
       } // end if    
    else
       {
       // left beam
-      Draw_Clip_Line16(0, WINDOW_HEIGHT-1,
+      Draw_Clip_Line32(0, WINDOW_HEIGHT-1,
              -4+rand()%8+target_x_screen,-4+rand()%8+target_y_screen,
-             RGB16Bit(0,0,rand()),back_buffer,back_lpitch);
+             DDraw_RGB32(0,0,rand() % 256),back_buffer,back_lpitch);
       } // end if
 
    } // end if
@@ -1031,8 +1085,7 @@ if (game_state==GAME_OVER)
     Draw_Text_GDI("G A M E  O V E R", WINDOW_WIDTH/2-8*10,WINDOW_HEIGHT/2,RGB(255,255,255), lpddsback);
 
 // check if the music has finished, if so restart
-if (DMusic_Status_MIDI(main_track_id)==MIDI_STOPPED)
-    DMusic_Play(main_track_id);
+MIDI_Keep_Playing();
 
 // flip the surfaces
 DDraw_Flip();
@@ -1045,9 +1098,9 @@ if (misses > 4*NUM_TIES)
    game_state = GAME_OVER;
 
 // check of user is trying to exit
-if (KEY_DOWN(VK_ESCAPE) || keyboard_state[DIK_ESCAPE])
+if (Game_Key_Down(VK_ESCAPE, DIK_ESCAPE))
     {
-    PostMessage(main_window_handle, WM_DESTROY,0,0);
+    PostMessage(main_window_handle, WM_CLOSE, 0, 0);
 
     } // end if
 

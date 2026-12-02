@@ -1,0 +1,53 @@
+﻿  frame_output.cpp
+  raiders3d.cpp
+  C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\dinput.h: DIRECTINPUT_VERSION undefined. Defaulting to version 0x0800
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(343,11): warning C4244: 'return': conversion from 'WPARAM' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(243,10): warning C4101: 'hdc': unreferenced local variable
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(244,13): warning C4101: 'ps': unreferenced local variable
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(396,39): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(397,39): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(398,29): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(517,46): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(593,21): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(594,21): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(595,21): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(596,21): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(647,18): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(648,18): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(676,32): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(677,32): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(681,20): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(682,20): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(683,20): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(753,42): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(777,21): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(778,21): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(779,21): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(780,21): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(816,28): warning C4244: '+=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(956,34): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(957,34): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\raiders3d.cpp(840,12): warning C4101: 'index': unreferenced local variable
+  software_draw.cpp
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(165,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(170,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(176,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(182,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(190,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(197,19): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(206,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(213,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(222,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(228,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(237,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(243,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(286,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(293,19): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(302,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(309,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(318,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(324,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(333,20): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+D:\Coding\3D\lamot\Raiders3D_D3D12\software_draw.cpp(339,23): warning C4244: '=': conversion from 'double' to 'int', possible loss of data
+  Generating Code...
+  Raiders3D_D3D12.vcxproj -> D:\Coding\3D\lamot\Raiders3D_D3D12\bin\x64\Debug\Raiders3D_D3D12.exe
